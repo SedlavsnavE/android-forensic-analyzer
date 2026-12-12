@@ -1,0 +1,87 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "android-forensic-analyzer"
+version = "0.1.0"
+description = "Android Forensic Analyzer (AFA): adquisición lógica, análisis e informes forenses de dispositivos Android."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = { text = "MIT" }
+authors = [{ name = "Evans" }]
+keywords = ["forensics", "android", "adb", "androidqf", "aleapp", "dfir"]
+classifiers = [
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: Microsoft :: Windows :: Windows 11",
+    "Operating System :: POSIX :: Linux",
+    "Topic :: Security",
+]
+dependencies = [
+    "PySide6>=6.8,<7",
+    "pydantic>=2.9,<3",
+    "platformdirs>=4.3",
+    "python-dateutil>=2.9",
+    "defusedxml>=0.7.1",
+    "Pillow>=11",
+    "reportlab>=4.2",
+    "Jinja2>=3.1.4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3",
+    "pytest-qt>=4.4",
+    "pytest-cov>=6",
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "types-python-dateutil",
+]
+
+[project.scripts]
+afa-cli = "afa.cli:main"
+
+[project.gui-scripts]
+afa = "afa.ui.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+afa = ["reporting/templates/*", "reporting/fonts/*", "ui/resources/*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+extend-exclude = [".venv-win", ".venv-linux", "tools_external"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "S", "SIM", "PTH", "RUF"]
+ignore = ["S603"]  # subprocess sin shell es el patrón deseado; se valida con lista blanca
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = "src"
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["afa.ui.*"]
+disallow_untyped_calls = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra --strict-markers"
+markers = [
+    "device: requiere un teléfono Android real conectado por ADB",
+    "external: requiere AndroidQF o ALEAPP instalados",
+]
+
+[tool.coverage.run]
+source = ["afa"]
+omit = ["src/afa/ui/*"]

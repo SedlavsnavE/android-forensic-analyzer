@@ -1,0 +1,53 @@
+# Entornos virtuales (uno por sistema operativo)
+.venv/
+.venv-win/
+.venv-linux/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# EVIDENCIAS REALES: nunca en el repositorio
+cases/
+evidence/
+evidencias/
+acquisitions/
+*.ab
+*.age
+*.e01
+*.E01
+*.dd
+*.img
+
+# Informes generados (se versiona solo el ejemplo con datos sintéticos)
+reports/*
+!reports/.gitkeep
+!reports/ejemplo_sintetico/
+
+# Herramientas externas descargadas (cada una con su propio entorno)
+tools_external/
+src/afa/tools/bin/
+platform-tools/
+androidqf*
+!src/afa/tools/androidqf*.py
+ALEAPP/
+key.txt
+
+# Documento del profesor (uso interno, no se redistribuye)
+docs/enunciado_proyecto_semestral.pdf
+
+# IDE / SO
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+.claude/settings.local.json
