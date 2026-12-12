@@ -73,6 +73,14 @@ plugins = ["pydantic.mypy"]
 module = ["afa.ui.*"]
 disallow_untyped_calls = false
 
+[[tool.mypy.overrides]]
+module = ["reportlab.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["afa.reporting.pdf_report"]
+disallow_subclassing_any = false
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]

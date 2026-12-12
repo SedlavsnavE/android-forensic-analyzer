@@ -204,7 +204,7 @@ Row: 202 _id=203, thread_id=5, address=+999 672 577 623, date=1794484020000, dat
 Row: 203 _id=204, thread_id=17, address=+999 675 762 980, date=1794495480000, date_sent=1794495473962, read=1, type=1, body=¿Has visto el documento que te mandé?
 Row: 204 _id=205, thread_id=25, address=+999 680 962 848, date=1794532920000, date_sent=1794532912415, read=1, type=1, body=¿Has visto el documento que te mandé?
 Row: 205 _id=206, thread_id=21, address=+999 696 580 831, date=1794538140000, date_sent=1794538133457, read=1, type=1, body=¿Has visto el documento que te mandé?
-Row: 206 _id=207, thread_id=18, address=DEMOTEL, date=1794558720000, date_sent=1794558715363, read=1, type=1, body=Tu factura de noviembre ya está disponible en www.example.org/factura
+Row: 206 _id=207, thread_id=30, address=DEMOSPAM, date=1794558720000, date_sent=1794558715363, read=1, type=1, body=<script>alert('AFA')</script><img src=x onerror=alert(1)> Prueba de escape
 Row: 207 _id=208, thread_id=17, address=+999 675 762 980, date=1794559620000, date_sent=1794559614621, read=1, type=1, body=Recuerda la cita del médico el 23/6 a las 17:30
 Row: 208 _id=209, thread_id=22, address=+999 697 602 795, date=1794590280000, date_sent=1794590280000, read=1, type=2, body=¿Puedes comprar pan, leche y fruta?
 Row: 209 _id=210, thread_id=26, address=+999 689 539 581, date=1794594240000, date_sent=1794594238480, read=1, type=1, body=Feliz cumpleaños, que pases un gran día

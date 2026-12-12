@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="AFA {{ ctx.afa_version }}">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'">
+<title>{{ ctx.title }} · {{ ctx.case_number }}</title>
+<style>
+:root { --tinta:#1d2430; --suave:#5b6474; --linea:#d6dbe3; --fondo:#f6f8fb; --acento:#1f5f99;
+        --ok:#2e7d4f; --mal:#b3261e; --aviso:#9a5b00; }
+* { box-sizing: border-box; }
+body { margin:0; font-family:"DejaVu Sans","Segoe UI",Roboto,Arial,sans-serif; color:var(--tinta);
+       background:#fff; font-size:14px; line-height:1.45; }
+header.portada { background:#16202e; color:#fff; padding:28px 40px; }
+header.portada h1 { margin:0 0 6px; font-size:24px; }
+header.portada .sub { color:#b9c3d1; }
+main { max-width:1180px; margin:0 auto; padding:16px 40px 60px; }
+nav.toc { background:var(--fondo); border:1px solid var(--linea); border-radius:6px; padding:12px 20px; margin:18px 0; }
+nav.toc ol { margin:6px 0; padding-left:22px; columns:2; }
+nav.toc a { color:var(--acento); text-decoration:none; }
+h2 { border-bottom:2px solid var(--acento); padding-bottom:4px; margin-top:38px; font-size:20px; }
+h3 { font-size:16px; margin:22px 0 8px; color:#24364d; }
+h4 { font-size:14px; margin:14px 0 6px; }
+.aviso { border-left:5px solid var(--mal); background:#fdecea; color:#5f1410; padding:10px 14px; margin:10px 0; font-weight:600; }
+.ok { border-left:5px solid var(--ok); background:#e8f4ec; color:#18452b; padding:10px 14px; margin:10px 0; }
+.nota { color:var(--suave); font-size:12.5px; }
+table { border-collapse:collapse; width:100%; table-layout:fixed; margin:8px 0 14px; font-size:12.5px; }
+th, td { border:1px solid var(--linea); padding:4px 7px; text-align:left; vertical-align:top;
+         white-space:pre-line; overflow-wrap:anywhere; }
+th { background:#e9eef5; }
+tr:nth-child(even) td { background:#fafbfd; }
+table.kv { table-layout:auto; } table.kv th { width:30%; background:var(--fondo); font-weight:600; }
+td.mono, .mono { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:11px; }
+caption { text-align:left; font-weight:600; padding:4px 0; }
+.hallazgo { border:1px solid var(--linea); border-left:6px solid var(--sev); border-radius:4px; padding:10px 14px; margin:12px 0; }
+.etiqueta { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; font-weight:600; margin-right:6px; color:#fff; background:var(--sev); }
+.certeza { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; border:1px solid var(--suave); color:var(--tinta); }
+.certeza.inference { border-color:#2b6cb0; color:#2b6cb0; }
+.certeza.suspicion { border-color:#7b3fa0; color:#7b3fa0; }
+.graficos { display:grid; grid-template-columns:repeat(auto-fit,minmax(460px,1fr)); gap:16px; }
+figure { margin:0; border:1px solid var(--linea); border-radius:6px; padding:8px; background:#fff; }
+figure img { width:100%; height:auto; }
+figcaption { font-size:12px; color:var(--suave); }
+footer { color:var(--suave); font-size:12px; border-top:1px solid var(--linea); margin-top:40px; padding-top:8px; }
+@media print { nav.toc { break-after:page; } h2 { break-before:page; } .hallazgo, figure { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<header class="portada">
+  <h1>{{ ctx.title }}</h1>
+  <div class="sub">Caso {{ ctx.case_number }} — {{ ctx.case_name }}</div>
+  <div class="sub">Investigador: {{ ctx.investigator }} · Generado: {{ ctx.generated_text }} por {{ ctx.generated_by }} · AFA {{ ctx.afa_version }}</div>
+</header>
+<main>
+{% for aviso in ctx.warnings %}<div class="aviso" role="alert">{{ aviso }}</div>
+{% endfor %}
+{% if ctx.integrity_ok and ctx.chain_valid %}<div class="ok">Integridad verificada antes de generar el informe: evidencias y cadena de custodia correctas.</div>{% endif %}
+<nav class="toc" aria-label="Tabla de contenidos">
+  <strong>Contenido</strong>
+  <ol>
+  {% for s in ctx.sections %}<li><a href="#{{ s.anchor }}">{{ s.title }}</a></li>
+  {% endfor %}
+  </ol>
+</nav>
+{% macro tabla(t) -%}
+<table{% if t.title %} aria-label="{{ t.title }}"{% endif %}>
+  {% if t.title %}<caption>{{ t.title }}</caption>{% endif %}
+  {% if t.widths %}{% set suma = t.widths | sum %}<colgroup>{% for w in t.widths %}<col style="width: {{ '%.1f' % (100 * w / suma) }}%">{% endfor %}</colgroup>{% endif %}
+  <thead><tr>{% for h in t.headers %}<th>{{ h }}</th>{% endfor %}</tr></thead>
+  <tbody>
+  {% for fila in t.rows %}<tr>{% for celda in fila %}<td{% if loop.index0 in t.mono %} class="mono"{% endif %}>{{ celda }}</td>{% endfor %}</tr>
+  {% else %}<tr><td colspan="{{ t.headers|length }}">{{ t.empty }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% if t.note %}<p class="nota">{{ t.note }}</p>{% endif %}
+{%- endmacro %}
+{% for s in ctx.sections %}
+<section id="{{ s.anchor }}">
+<h2>{{ s.number }}. {{ s.title }}</h2>
+{% set graficos = s.blocks | selectattr("type", "equalto", "chart") | list %}
+{% for b in s.blocks %}
+  {% if b.type == "heading" %}<h3>{{ b.text }}</h3>
+  {% elif b.type == "para" %}<p class="{{ {'warning': 'aviso', 'note': 'nota', 'ok': 'ok'}.get(b.style, '') }}">{{ b.text }}</p>
+  {% elif b.type == "bullets" %}<ul>{% for i in b.items %}<li>{{ i }}</li>{% endfor %}</ul>
+  {% elif b.type == "kv" %}<table class="kv"><tbody>{% for k, v in b.rows %}<tr><th>{{ k }}</th><td>{{ v }}</td></tr>{% endfor %}</tbody></table>
+  {% elif b.type == "table" %}{{ tabla(b) }}
+  {% elif b.type == "finding" %}
+  <article class="hallazgo" style="--sev: {{ sev_colors[b.severity] }}">
+    <h4>{{ b.title }}{% if b.subject %} — {{ b.subject }}{% endif %}</h4>
+    <div><span class="etiqueta">Severidad {{ b.severity_label }}</span><span class="certeza {{ b.certainty.value }}">{{ b.certainty_label }}</span>
+      <span class="nota">Regla {{ b.rule_id }} · ID {{ b.finding_id }}</span></div>
+    <p>{{ b.description }}</p>
+    <p class="nota">Fundamento: {{ b.rationale }}</p>
+    {% if b.details %}<table class="kv"><tbody>{% for k, v in b.details %}<tr><th>{{ k }}</th><td>{{ v }}</td></tr>{% endfor %}</tbody></table>{% endif %}
+    {% if b.support %}
+    <table><caption>Evidencia de soporte ({{ b.support|length }} de {{ b.support_total }})</caption>
+      <colgroup><col style="width:8%"><col style="width:27%"><col style="width:27%"><col style="width:13%"><col style="width:13%"><col style="width:12%"></colgroup>
+      <thead><tr><th>Evidencia</th><th>Archivo fuente</th><th>SHA-256</th><th>Fecha (UTC)</th><th>Registro</th><th>Nota</th></tr></thead>
+      <tbody>{% for r in b.support %}<tr><td>{{ r.evidence_id }}</td><td>{{ r.source_path }}</td><td class="mono">{{ r.sha256 }}</td><td>{{ r.timestamp_utc }}</td><td>{{ r.record_ref }}</td><td>{{ r.note }}</td></tr>{% endfor %}</tbody>
+    </table>
+    {% endif %}
+  </article>
+  {% endif %}
+{% endfor %}
+{% if graficos %}
+<div class="graficos">
+{% for g in graficos %}<figure><img alt="{{ g.title }}" src="data:image/svg+xml;base64,{{ svgs[g.key] }}">
+  {% if g.note %}<figcaption>{{ g.note }}</figcaption>{% endif %}</figure>
+{% endfor %}
+</div>
+{% endif %}
+</section>
+{% endfor %}
+<footer>
+  Informe generado por AFA {{ ctx.afa_version }} el {{ ctx.generated_text }}. Su SHA-256 se registra en la
+  cadena de custodia del caso (REPORT_GENERATED) y no figura dentro del propio documento.
+</footer>
+</main>
+</body>
+</html>

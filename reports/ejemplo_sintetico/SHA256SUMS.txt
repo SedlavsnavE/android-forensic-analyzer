@@ -1,0 +1,2 @@
+23a358f0f9644eec15401a2bc9e436e906448efb3b041ddf5ada0902fa06a2ba  informe_sintetico.html
+171ebc64b22f82f18554ea879e3299705801caaba3d798af9258ab24f307624b  informe_sintetico.pdf

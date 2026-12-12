@@ -234,6 +234,9 @@ SERVICIO = (
 )
 
 
+MALICIOSO = "<script>alert('AFA')</script><img src=x onerror=alert(1)> Prueba de escape"
+
+
 def ms(dt: datetime) -> int:
     return int(dt.timestamp() * 1000)
 
@@ -316,6 +319,10 @@ class Generador:
             filas.append(
                 (cuando, remitente, 1, plantilla.format(otp=self.r.randint(100000, 999999)))
             )
+        # Un SMS con HTML/JS hostil (sin consumir aleatoriedad) para comprobar que los
+        # informes y la interfaz lo escapan y nunca lo ejecutan.
+        cuando, _, _, _ = filas[250]
+        filas[250] = (cuando, "DEMOSPAM", 1, MALICIOSO)
         filas.sort(key=lambda f: f[0])
         salida = []
         for i, (cuando, num, tipo, texto) in enumerate(filas):

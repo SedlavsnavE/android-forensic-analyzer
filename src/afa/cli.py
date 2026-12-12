@@ -252,6 +252,39 @@ def cmd_verify(args: argparse.Namespace) -> int:
         return 0 if cadena.valid and all(r.ok for r in reportes) else 2
 
 
+def cmd_report(args: argparse.Namespace) -> int:
+    from afa.reporting.service import generate_report
+
+    if args.case:
+        args.case_dir = args.case
+    if not args.case_dir:
+        raise AFAError("Indique la carpeta del caso")
+    with _sesion(args) as sesion:
+        res = generate_report(sesion, args.investigator, args.format)
+        _print(
+            {
+                "reports": {
+                    f.format: {
+                        "file": str(f.path),
+                        "sha256": f.sha256,
+                        "size": f.size,
+                        "pages": f.pages,
+                    }
+                    for f in res.files
+                },
+                "integrity": "OK" if res.check and res.check.evidence_ok else "CON DIFERENCIAS",
+                "custody_chain": "OK" if res.check and res.check.chain_ok else "ROTA",
+            },
+            args.json,
+        )
+        if not res.integrity_ok:
+            print(
+                "Aviso: el informe se generó con una advertencia de integridad (ver sección 3).",
+                file=sys.stderr,
+            )
+        return 0 if res.integrity_ok else 2
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="afa-cli", description="Android Forensic Analyzer (CLI)")
     p.add_argument("--adb", help="Ruta de adb")
@@ -306,6 +339,12 @@ def build_parser() -> argparse.ArgumentParser:
     ana.add_argument("--config", help="JSON con umbrales (AnalysisConfig)")
     caso(ana)
     ana.set_defaults(fn=cmd_analyze)
+
+    rep = sub.add_parser("report", help="Informe técnico HTML y/o PDF (re-verifica antes)")
+    rep.add_argument("case", nargs="?", help="Carpeta del caso (equivale a --case-dir)")
+    rep.add_argument("--format", choices=["html", "pdf", "both"], default="both")
+    caso(rep)
+    rep.set_defaults(fn=cmd_report)
 
     ver = sub.add_parser("verify", help="Verifica evidencias y cadena de custodia")
     caso(ver)

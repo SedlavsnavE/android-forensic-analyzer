@@ -92,3 +92,29 @@ def mask_number(numero: str | None, visibles: int = 3) -> str:
     if len(digitos) <= visibles:
         return "•" * len(digitos)
     return "•" * (len(digitos) - visibles) + "".join(digitos[-visibles:])
+
+
+def mask_text(texto: str | None) -> str:
+    """Texto de un SMS para listados: enlaces y códigos OTP enmascarados.
+
+    Los enlaces se sustituyen por ``[enlace: dominio]`` y, si el mensaje contiene una
+    palabra clave de verificación, cada código de 4 a 8 dígitos se sustituye por puntos
+    (mismo criterio que :func:`find_otp` y los hallazgos).
+    """
+    if not texto:
+        return ""
+    salida = texto
+    if _OTP_CLAVE.search(salida):
+        salida = _OTP_NUM.sub(lambda m: mask_code(m.group(1)), salida)
+    dominios = {e.domain for e in find_links(salida)}
+    if not dominios:
+        return salida
+
+    def _sustituir(m: re.Match[str]) -> str:
+        if m.start() > 0 and salida[m.start() - 1] == "@":
+            return m.group(0)
+        dominio = m.group(1).lower().rstrip(".")
+        base = dominio[4:] if dominio.startswith("www.") else dominio
+        return f"[enlace: {base}]" if base in dominios else m.group(0)
+
+    return _URL.sub(_sustituir, salida)

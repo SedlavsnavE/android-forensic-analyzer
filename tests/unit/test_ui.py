@@ -162,6 +162,28 @@ def test_crear_caso_desde_la_vista(
         caja.close()
 
 
+def test_vista_informes_genera_en_segundo_plano(
+    ventana: tuple[MainWindow, AppController], caso_sintetico: Path, qtbot: QtBot
+) -> None:
+    win, ctrl = ventana
+    _abrir(ctrl, caso_sintetico)
+    vista = win.show_view("reports")
+    assert vista.btn_both.isEnabled()  # type: ignore[attr-defined]
+    antes = vista.panel.model.rowCount()  # type: ignore[attr-defined]
+    with qtbot.waitSignal(ctrl.data_changed, timeout=120000):
+        vista.generar("html")  # type: ignore[attr-defined]
+    qtbot.waitUntil(lambda: not ctrl.tasks.active, timeout=10000)
+    vista.refresh()
+    panel = vista.panel  # type: ignore[attr-defined]
+    assert panel.model.rowCount() == antes + 1
+    fila = panel.model.rows[0]
+    assert fila["format"] == "html" and fila["status"] == "OK"
+    assert "SHA-256" in vista.resultado.text()  # type: ignore[attr-defined]
+    assert Path(fila["path"]).is_file()
+    acciones = [e.action for e in ctrl.require_session().custody_events()]
+    assert acciones[-1] is CustodyAction.REPORT_GENERATED
+
+
 def test_tarea_en_segundo_plano_termina_y_recarga(
     ventana: tuple[MainWindow, AppController], caso_sintetico: Path, qtbot: QtBot
 ) -> None:

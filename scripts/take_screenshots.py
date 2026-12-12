@@ -89,6 +89,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         if clave == "integrity":
             vista.verificar()
             controlador.tasks.wait(30000)
+        if clave == "reports":
+            vista.generar("both")
+            controlador.tasks.wait(180000)
+            esperar(300)
+            vista.refresh()
+            vista.panel.table.selectRow(0)
         if clave == "evidence":
             vista.select_file("getprop.stdout")
         if clave == "findings":
