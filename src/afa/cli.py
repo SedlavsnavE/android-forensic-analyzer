@@ -252,6 +252,33 @@ def cmd_verify(args: argparse.Namespace) -> int:
         return 0 if cadena.valid and all(r.ok for r in reportes) else 2
 
 
+def cmd_transfer(args: argparse.Namespace) -> int:
+    from afa.core.config import cases_dir
+    from afa.core.transfer import remove_source, transfer_case
+
+    destino = Path(args.dest) if args.dest else cases_dir()
+    res = transfer_case(Path(args.case), destino, args.investigator)
+    borrado = False
+    if res.ok and args.remove_source:
+        remove_source(res)
+        borrado = True
+    _print(
+        {
+            "source": str(res.source),
+            "destination": str(res.destination),
+            "files": res.files,
+            "bytes": res.bytes,
+            "tree_sha256": res.tree_sha256,
+            "per_file_sha256": "OK" if not res.mismatches else list(res.mismatches),
+            "evidence": "OK" if res.evidence_ok else "FAILED",
+            "custody_chain": "OK" if res.chain_valid else "ROTA",
+            "source_removed": borrado,
+        },
+        args.json,
+    )
+    return 0 if res.ok else 2
+
+
 def cmd_report(args: argparse.Namespace) -> int:
     from afa.reporting.service import generate_report
 
@@ -260,7 +287,7 @@ def cmd_report(args: argparse.Namespace) -> int:
     if not args.case_dir:
         raise AFAError("Indique la carpeta del caso")
     with _sesion(args) as sesion:
-        res = generate_report(sesion, args.investigator, args.format)
+        res = generate_report(sesion, args.investigator, args.format, annex=args.annex)
         _print(
             {
                 "reports": {
@@ -343,12 +370,31 @@ def build_parser() -> argparse.ArgumentParser:
     rep = sub.add_parser("report", help="Informe técnico HTML y/o PDF (re-verifica antes)")
     rep.add_argument("case", nargs="?", help="Carpeta del caso (equivale a --case-dir)")
     rep.add_argument("--format", choices=["html", "pdf", "both"], default="both")
+    rep.add_argument(
+        "--annex",
+        choices=["summary", "full"],
+        default="summary",
+        help="Anexos del PDF: summary (primeras filas; completos en el HTML) o full",
+    )
     caso(rep)
     rep.set_defaults(fn=cmd_report)
 
     ver = sub.add_parser("verify", help="Verifica evidencias y cadena de custodia")
     caso(ver)
     ver.set_defaults(fn=cmd_verify)
+
+    tra = sub.add_parser(
+        "transfer", help="Copia un caso a otra carpeta de casos y verifica la copia"
+    )
+    tra.add_argument("case", help="Carpeta del caso de origen")
+    tra.add_argument("--dest", help="Carpeta raíz de destino (por defecto AFA_CASES_DIR)")
+    tra.add_argument("--investigator", required=True)
+    tra.add_argument(
+        "--remove-source",
+        action="store_true",
+        help="Borra el origen solo si todos los hashes, evidencias y la cadena coinciden",
+    )
+    tra.set_defaults(fn=cmd_transfer)
     return p
 
 

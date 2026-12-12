@@ -147,3 +147,37 @@ SECTION_TITLES: tuple[tuple[str, str], ...] = (
     ("conclusiones", "Conclusiones técnicas"),
     ("anexos", "Anexos"),
 )
+
+
+ANNEX_MODES = ("summary", "full")
+ANNEX_SUMMARY_ROWS = 50
+
+
+def summarize_annexes(ctx: ReportContext, max_rows: int = ANNEX_SUMMARY_ROWS) -> ReportContext:
+    """Copia de ``ctx`` con las tablas de los anexos limitadas a ``max_rows`` filas.
+
+    Se usa para el PDF en modo ``summary``: cada tabla recortada indica cuántas filas
+    se omiten y dónde está el listado completo (informe HTML y base de datos del caso).
+    """
+    secciones: list[Section] = []
+    for s in ctx.sections:
+        if s.key != "anexos":
+            secciones.append(s)
+            continue
+        bloques: list[Block] = []
+        for b in s.blocks:
+            if isinstance(b, Table) and len(b.rows) > max_rows:
+                aviso = (
+                    f"Resumen: se muestran {max_rows} de {len(b.rows)} filas. El listado "
+                    "completo está en el informe HTML (siempre completo) y en la base de "
+                    "datos del caso; el PDF puede generarse con anexos completos (--annex full)."
+                )
+                b = b.model_copy(
+                    update={
+                        "rows": b.rows[:max_rows],
+                        "note": f"{b.note} {aviso}".strip(),
+                    }
+                )
+            bloques.append(b)
+        secciones.append(s.model_copy(update={"blocks": bloques}))
+    return ctx.model_copy(update={"sections": secciones})

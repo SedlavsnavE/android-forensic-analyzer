@@ -62,6 +62,7 @@ class PdfInfo:
     pages: int
     headings: list[str] = field(default_factory=list)
     font: str = ""
+    missing_glyphs: int = 0
 
 
 class _Estilos:
@@ -417,5 +418,30 @@ def write_pdf(ctx: ReportContext, destino: Path) -> PdfInfo:
         creator=f"AFA {ctx.afa_version}",
     )
     constructor = _Constructor(ctx, fuentes, doc.width)
-    doc.multiBuild(constructor.historia(), canvasmaker=_canvas(ctx, fuentes))
-    return PdfInfo(pages=doc.page, headings=list(doc.headings), font=fuentes.origin)
+    historia = constructor.historia()
+    faltan = fuentes.missing_glyphs(_texto(ctx))
+    if faltan:
+        muestra = " ".join(f"U+{ord(c):04X}" for c in sorted(faltan)[:20])
+        historia.append(
+            Paragraph(
+                txt(
+                    f"Nota tipográfica: {len(faltan)} caracteres distintos del contenido no "
+                    f"existen en la fuente {fuentes.origin} y pueden verse como cuadros en este "
+                    f"PDF ({muestra}{' …' if len(faltan) > 20 else ''}). El informe HTML y la "
+                    "evidencia los conservan."
+                ),
+                constructor.e.nota,
+            )
+        )
+    doc.multiBuild(historia, canvasmaker=_canvas(ctx, fuentes))
+    return PdfInfo(
+        pages=doc.page,
+        headings=list(doc.headings),
+        font=fuentes.origin,
+        missing_glyphs=len(faltan),
+    )
+
+
+def _texto(ctx: ReportContext) -> str:
+    """Todo el texto visible del contexto (para comprobar la cobertura de la fuente)."""
+    return ctx.model_dump_json()

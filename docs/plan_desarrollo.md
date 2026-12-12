@@ -16,7 +16,7 @@ Estrategia: cada fase entrega algo funcional y probado; primero un flujo complet
 | 8 | Hallazgos y cronología | Estadísticas, cruces contactos↔comunicaciones, apps fuera de Play Store y permisos sensibles, patrones, línea temporal | unitarias por regla | 12/12 ✓ |
 | 9 | Interfaz gráfica | Ventana principal oscura con las 15 vistas; tareas en segundo plano | pytest-qt (arranque, navegación, flujo básico) | 12/12 ✓ |
 | 10 | Informes | HTML (Jinja2) y PDF (ReportLab) con las 10 secciones y gráficos | presencia de secciones, escape HTML, PDF válido | 12/12 ✓ |
-| 11 | Validación multiplataforma | Ejecución completa en Windows 11 y en Linux; prueba con el teléfono real | suite completa + checklist manual | 14/12 |
+| 11 | Validación multiplataforma | Ejecución completa en Windows 11 y en Linux; prueba con el teléfono real | suite completa + checklist manual | 12/12 Windows ✓ · Linux y teléfono pendientes |
 | 12 | Documentación y demo | README final, manuales, capturas, dataset sintético, guion del video y de la sustentación | revisión contra `requisitos.md` | 15/12 |
 
 ## Producto mínimo (si el tiempo se reduce)

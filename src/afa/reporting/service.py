@@ -10,7 +10,7 @@ from afa.core.errors import AFAError
 from afa.core.models import CustodyAction
 from afa.integrity.hashing import hash_file
 from afa.reporting.builder import PreReportCheck, build_context, verify_before_report
-from afa.reporting.context import ReportContext
+from afa.reporting.context import ANNEX_MODES, ReportContext, summarize_annexes
 from afa.reporting.html_report import write_html
 from afa.reporting.pdf_report import write_pdf
 
@@ -61,6 +61,7 @@ def generate_report(
     actor: str,
     formats: str | Iterable[str] = "both",
     progress: Progress | None = None,
+    annex: str = "summary",
 ) -> ReportResult:
     """Genera el informe del caso en ``<caso>/reports/<número>_<AAAAMMDDTHHMMSSZ>.<ext>``.
 
@@ -69,6 +70,8 @@ def generate_report(
     SHA-256 de cada archivo se registra en la custodia como ``REPORT_GENERATED``.
     """
     formatos = normalize_formats(formats)
+    if annex not in ANNEX_MODES:
+        raise AFAError(f"Modo de anexos no soportado: {annex} (use summary o full)")
     total = len(formatos) + 2
 
     def paso(i: int, texto: str) -> None:
@@ -93,7 +96,9 @@ def generate_report(
         if formato == "html":
             write_html(ctx, destino)
         else:
-            paginas = write_pdf(ctx, destino).pages
+            # El PDF resume los anexos por defecto; el HTML siempre los lleva completos.
+            contenido_pdf = summarize_annexes(ctx) if annex == "summary" else ctx
+            paginas = write_pdf(contenido_pdf, destino).pages
         hashes = hash_file(destino)
         archivo = ReportFile(formato, destino, hashes.sha256, hashes.size, paginas)
         resultado.files.append(archivo)
@@ -109,6 +114,7 @@ def generate_report(
                 "sha1": hashes.sha1,
                 "size": hashes.size,
                 "pages": paginas,
+                "annex": "full" if formato == "html" else annex,
                 "generated_utc": generado.isoformat().replace("+00:00", "Z"),
                 "integrity_ok": check.evidence_ok,
                 "custody_chain_valid": check.chain_ok,

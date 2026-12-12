@@ -289,3 +289,75 @@ def test_pdf_celda_mas_alta_que_una_pagina(tmp_path: Path) -> None:
     info = write_pdf(ctx, tmp_path / "alto.pdf")
     assert info.headings == TITULOS
     assert info.pages > 13
+
+
+def test_pdf_resume_anexos_y_html_completo(caso: Path) -> None:
+    from afa.reporting.context import ANNEX_SUMMARY_ROWS, summarize_annexes
+
+    with _abrir(caso) as s:
+        ctx = build_context(s, verify_before_report(s, ACTOR), ACTOR)
+        resumen = summarize_annexes(ctx)
+        largas = [
+            (len(a.rows), len(b.rows), b.note)
+            for a, b in zip(ctx.sections[9].blocks, resumen.sections[9].blocks, strict=True)
+            if a.type == "table" and b.type == "table" and len(a.rows) > ANNEX_SUMMARY_ROWS
+        ]
+        assert largas  # SMS, llamadas, apps, contactos y línea temporal
+        for total, mostradas, nota in largas:
+            assert mostradas == ANNEX_SUMMARY_ROWS
+            assert f"{ANNEX_SUMMARY_ROWS} de {total} filas" in nota
+        assert resumen.sections[:9] == ctx.sections[:9]  # el cuerpo no cambia
+
+        res = generate_report(s, ACTOR, "both")
+        completo = generate_report(s, ACTOR, "pdf", annex="full")
+        with pytest.raises(AFAError):
+            generate_report(s, ACTOR, "pdf", annex="nada")
+    html = res.path("html").read_text(encoding="utf-8")
+    assert "Resumen: se muestran" not in html  # el HTML siempre es completo
+    assert completo.files[0].pages is not None and res.files[1].pages is not None
+    assert completo.files[0].pages > res.files[1].pages
+    modos = [(e["format"], e["annex"]) for e in _custodia(caso, CustodyAction.REPORT_GENERATED)]
+    assert modos == [("html", "full"), ("pdf", "summary"), ("pdf", "full")]
+
+
+RAROS = "← ✓ € — Привет Ελληνικά"
+
+
+def test_fuente_pdf_y_glifos_poco_comunes(tmp_path: Path) -> None:
+    from afa.reporting.pdf_fonts import register_fonts
+
+    fuentes = register_fonts()
+    faltan = fuentes.missing_glyphs(RAROS)
+    # Bitstream Vera no tiene flechas, ✓, cirílico ni griego; DejaVu Sans sí.
+    if "DejaVu" in fuentes.origin:
+        assert faltan == set()
+    else:
+        assert "←" in faltan and "П" in faltan
+    assert "á" not in fuentes.missing_glyphs("áéíóúñÁÉÍÓÚÑ¿¡ü")
+
+
+def test_pdf_avisa_de_glifos_que_faltan(tmp_path: Path) -> None:
+    from datetime import UTC, datetime
+
+    from afa.reporting.context import Para, ReportContext, Section
+
+    ctx = ReportContext(
+        case_number="AFA-T-2",
+        case_name=f"Glifos {RAROS}",
+        investigator=ACTOR,
+        generated_utc=datetime.now(UTC),
+        generated_by=ACTOR,
+        afa_version="0",
+        device_timezone="UTC",
+        integrity_ok=True,
+        chain_valid=True,
+        sections=[
+            Section(number=i, key=k, title=t, blocks=[Para(text=RAROS)])
+            for i, (k, t) in enumerate(SECTION_TITLES, start=1)
+        ],
+    )
+    info = write_pdf(ctx, tmp_path / "glifos.pdf")
+    if "DejaVu" in info.font:
+        assert info.missing_glyphs == 0
+    else:
+        assert info.missing_glyphs > 0

@@ -182,3 +182,37 @@ def test_adquisicion_dispositivo_no_autorizado(sesion: CaseSession) -> None:
     with pytest.raises(AcquisitionError, match="huella RSA"):
         acquire_logical(sesion, AdbClient(FakeAdb()), "DEMO0002", ACTOR)
     assert sesion.list_evidence() == []
+
+
+def test_adquisicion_con_desconexion_a_mitad(sesion: CaseSession) -> None:
+    """El cable se suelta tras unos comandos: se conserva lo obtenido y se documenta."""
+    from dataclasses import dataclass
+
+    from afa.tools.adb import AdbResult
+
+    @dataclass
+    class Desconectado(FakeAdb):
+        shell_ok: int = 12
+
+        def run(self, args: tuple[str, ...] | list[str], timeout: float = 120.0) -> AdbResult:
+            argv = tuple(args)
+            if argv[:1] == ("-s",) and len(argv) > 2 and argv[2] == "shell":
+                self.shell_ok -= 1
+                if self.shell_ok < 0:
+                    self.calls.append(argv)
+                    err = f"adb: device '{SERIAL}' not found\n".encode()
+                    return AdbResult(argv, 1, b"", err, self.clock, self.clock)
+            return super().run(args, timeout)
+
+    res = acquire_logical(
+        sesion, AdbClient(Desconectado(responses=default_responses())), SERIAL, ACTOR
+    )
+    fallidos = [s for s in res.steps if s.returncode == 1]
+    assert fallidos and len(fallidos) < len(res.steps)
+    assert all("not found" in (s.limitation or "") for s in fallidos)
+    assert any("not found" in lim for lim in res.limitations)
+    # Lo adquirido antes de la desconexión queda sellado y verificable.
+    assert sesion.verify_evidence(res.evidence.evidence_id, ACTOR).ok
+    assert sesion.verify_custody(ACTOR).valid
+    raw = sesion.evidence_root(res.evidence) / "raw"
+    assert all(is_read_only(f) for f in raw.iterdir())

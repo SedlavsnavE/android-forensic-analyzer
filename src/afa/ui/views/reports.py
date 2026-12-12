@@ -5,7 +5,7 @@ from typing import Any
 
 from PySide6.QtCore import QUrl
 from PySide6.QtGui import QDesktopServices
-from PySide6.QtWidgets import QHBoxLayout, QLabel, QPushButton
+from PySide6.QtWidgets import QCheckBox, QHBoxLayout, QLabel, QPushButton
 
 from afa.core.case_service import CaseSession
 from afa.reporting.service import ReportResult, generate_report, list_reports
@@ -18,12 +18,12 @@ from afa.ui.widgets import BaseView, TablePanel
 COLOR_ESTADO = {"OK": COLORS["ok"], "FALTA": COLORS["error"], "MODIFICADO": COLORS["error"]}
 
 
-def make_report(formato: str, actor: str) -> Any:
+def make_report(formato: str, actor: str, annex: str = "summary") -> Any:
     """Tarea de fondo: genera el informe con la sesión propia del hilo."""
 
     def trabajo(s: CaseSession, ctx: TaskContext) -> ReportResult:
         ctx.log(f"Generando informe ({formato}); se re-verifica la integridad antes.")
-        return generate_report(s, actor, formato, progress=ctx.progress)
+        return generate_report(s, actor, formato, progress=ctx.progress, annex=annex)
 
     return trabajo
 
@@ -52,6 +52,11 @@ class ReportsView(BaseView):
         self.btn_folder.clicked.connect(self.abrir_carpeta)
         for b in (self.btn_html, self.btn_pdf, self.btn_both, self.btn_open, self.btn_folder):
             barra.addWidget(b)
+        self.chk_full = QCheckBox("Anexos completos en el PDF")
+        self.chk_full.setToolTip(
+            "Por defecto el PDF resume los anexos (primeras filas); el HTML siempre es completo."
+        )
+        barra.addWidget(self.chk_full)
         barra.addStretch(1)
         self.layout_.addLayout(barra)
         self.resultado = QLabel()
@@ -89,7 +94,13 @@ class ReportsView(BaseView):
             return
         self.resultado.setText("Generando informe…")
         self.controller.run_case_task(
-            "Informe", make_report(formato, self.controller.investigator), self._terminado
+            "Informe",
+            make_report(
+                formato,
+                self.controller.investigator,
+                "full" if self.chk_full.isChecked() else "summary",
+            ),
+            self._terminado,
         )
 
     def _terminado(self, res: ReportResult) -> None:
