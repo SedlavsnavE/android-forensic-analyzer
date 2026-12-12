@@ -79,3 +79,42 @@ Leyenda de origen: **[PDF §x]** exigencia del enunciado · **[EST]** exigencia 
 4. El enunciado prevé grupos de 2; si el estudiante trabaja solo, conviene confirmarlo con el docente por el criterio "participación de todos los integrantes".
 5. ALEAPP necesita extracciones de sistema de archivos (normalmente con root): se integrará en la modalidad B y se documentará que no aplica a la adquisición ADB lógica.
 6. `content query` de SMS/llamadas puede estar restringido según fabricante y versión: se debe probar cuanto antes con el teléfono del estudiante.
+
+## 9. Estado de cumplimiento (Fase 12, 12/12/2026)
+
+Leyenda: ✅ cumplido · ⚠️ cumplido con limitación documentada · ⏳ pendiente del estudiante.
+
+| ID | Estado | Evidencia de cumplimiento (módulo · prueba · documento) |
+|---|---|---|
+| E1 | ⏳ | Guion listo en [guion_video.md](guion_video.md). Falta grabarlo, publicarlo y pegar el enlace en el README. |
+| E2 | ⏳ | Guion y 20 preguntas en [guion_sustentacion.md](guion_sustentacion.md) |
+| E3 | ⏳ | Repositorio local listo (`afa.bundle`). Falta publicarlo en GitHub. |
+| E4 | ✅ | [README](../README.md), [manual de instalación](manual_instalacion.md), [manual de usuario](manual_usuario.md), [capturas](screenshots/), `pyproject.toml`, [LICENSE](../LICENSE), [informe de ejemplo](../reports/ejemplo_sintetico/) |
+| E5 | ✅ | `sample_data/synthetic_device/`, `scripts/generate_sample_case.py` y la sección «Datos de prueba» del README |
+| E6 | ✅ | Orden del §8.2 en [guion_video.md](guion_video.md) |
+| T1 | ✅ | `tools/adb.py` (lista blanca), `acquisition/adb_acquisition.py` · `test_adb.py`, `test_acquisition.py`, `tests/device/` |
+| T2 | ✅ | `acquisition/device.py`, `parsers/system.py` · `test_acquisition.py`, `test_parsers.py` |
+| T3 | ✅ | `parsers/content_query.py`, `parsers/sqlite_dbs.py` · `test_parsers.py` |
+| T4 | ⚠️ | Ídem. Los enviados y RCS de Google Messages no están en el proveedor ([limitaciones_adquisicion.md](limitaciones_adquisicion.md)); regla `sms_sin_enviados_en_proveedor` |
+| T5 | ✅ | `CallType` (entrante, saliente, perdida, rechazada…), vista Llamadas, regla `rafaga_llamadas_perdidas` · `test_parsers.py`, `test_analysis.py` |
+| T6 | ✅ | `parsers/apps.py` (pm, dumpsys, AndroidQF) · `test_parsers.py` |
+| T7 | ✅ | `parsers/system.py` (getprop, settings, df, battery, uptime, selinux) |
+| T8 | ✅ | `reporting/` · `test_reporting.py`, `reports/ejemplo_sintetico/` |
+| T9 | ✅ | Modalidad A: `afa-cli acquire` y la vista Adquisición |
+| T10 | ✅ | Modalidad B: `acquisition/importer.py` (carpeta, ZIP, TAR, age) · `test_tools_import.py` |
+| T11 | ⚠️ | `tools/androidqf.py`, `acquisition/androidqf_acquisition.py`, `parsers/aleapp.py`. AndroidQF 1.8.3 se ejecuta módulo a módulo ([herramientas_externas.md](herramientas_externas.md)). ALEAPP requiere una extracción de sistema de archivos. |
+| A1 | ✅ | `core/case_service.py`, vista Investigaciones · `test_case_service.py` |
+| A2 | ✅ | Vista Dispositivos y sección 2 del informe · `test_acquisition.py` |
+| A3 | ✅ | `integrity/`, verificación antes de parsear, analizar y generar el informe, sección 3 del informe · `test_hashing.py`, `test_manifest.py`, `test_custody.py` |
+| A4 | ✅ | 16 parsers, `analysis/statistics.py`, `analysis/crossref.py` · `test_analysis.py` |
+| A5 | ✅ | `analysis/rules.py` (15 reglas con severidad y certeza), `analysis/timeline.py` · `test_analysis.py`, `test_analysis_service.py` |
+| A6 | ✅ | `reporting/html_report.py`, `reporting/pdf_report.py` · `test_reporting.py` |
+| C1 | ✅ | `ui/` (15 vistas, tema oscuro, tareas en segundo plano) · `test_ui.py`, [capturas](screenshots/) |
+| C2 | ✅ | Adquisición, parseo, hallazgos e informe automáticos (GUI y CLI) |
+| C3 | ✅ | ADB, AndroidQF, ALEAPP y SQLite |
+| C4 | ✅ | Dashboard con gráficos, tablas filtrables y línea temporal; gráficos en el informe |
+| C5 | ✅ | Sección «Herramientas integradas y valor agregado» del README y [arquitectura.md](arquitectura.md) |
+| Informe §7 (10 secciones) | ✅ | `templates/report.html.j2` y `pdf_report.py` · `test_reporting.py` comprueba las 10 secciones |
+| Calidad | ✅ | Ruff, Mypy estricto y pytest (231 pruebas, cobertura del 95 %), CI en Windows y Ubuntu · [validacion.md](validacion.md) |
+| Linux | ⏳ | CI con ubuntu-latest configurado. Falta ejecutarlo en Arch/CachyOS con `afa.bundle`. |
+| Prueba final con el teléfono | ⏳ | `pytest -m device` y el flujo de la UI con adquisición ADB ([validacion.md §6](validacion.md)) |
