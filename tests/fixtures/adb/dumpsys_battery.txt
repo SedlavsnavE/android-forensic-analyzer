@@ -1,0 +1,4 @@
+Current Battery Service state:
+  AC powered: false
+  USB powered: true
+  level: 80

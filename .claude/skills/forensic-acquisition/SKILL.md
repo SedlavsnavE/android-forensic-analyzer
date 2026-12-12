@@ -26,6 +26,8 @@ description: Procedimiento de adquisición forense Android con ADB y AndroidQF e
 - Ejecución desatendida recomendada:
   `androidqf -n -backup none -download none -intrusion-logs no -serial <serial> -output <carpeta>`
   (`-backup sms` requiere confirmación en el teléfono; ofrecerlo como opción explícita).
+- **AndroidQF 1.8.3 no admite esas opciones**: AFA detecta las capacidades con `-h` y, si faltan,
+  ejecuta un módulo seguro por vez (`-m <módulo>`) con stdin cerrado. Ver `docs/herramientas_externas.md`.
 - Archivos de salida a reconocer: `acquisition.json`, `command.log`, `hashes.csv`, `getprop.txt`, `settings_*.txt`, `packages.json`, `processes.txt|json`, `dumpsys.txt`, `logcat.txt`, `files.json`, `backup.ab`, `bugreport.zip`.
 - Si existe `key.txt` produce `<UUID>.zip.age` cifrado: AFA debe advertirlo y no intentar descifrarlo sin clave.
 - **No** cerrar ADB de AFA mientras AndroidQF corre: ambos usan el servidor adb en el puerto 5037; detener el servidor de AFA o usar el mismo binario para evitar conflictos de versión.

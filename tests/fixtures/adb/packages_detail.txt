@@ -1,0 +1,1 @@
+package:/data/app/~~x/com.example.demo-1/base.apk=com.example.demo versionCode:3 uid:10200 installer=com.android.vending

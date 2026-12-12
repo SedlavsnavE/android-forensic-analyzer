@@ -1,0 +1,5 @@
+package:com.android.settings
+package:com.android.phone
+package:com.example.demo
+package:org.example.notes
+package:net.example.chat

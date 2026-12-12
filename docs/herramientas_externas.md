@@ -36,3 +36,23 @@ Google no publica checksum para el ZIP `latest` de Platform-Tools: se registra e
 - `adb version` → Android Debug Bridge 1.0.41, versión 37.0.3-16887417.
 - `androidqf -h` → muestra banner y ayuda (opciones `-o`, `-s`, `-m`, `-l`, `-version`...).
 - `aleapp.py --help` → `ALEAPP v2026.5.1-dev`.
+
+## Integración en AFA (Fase 6)
+
+- AFA localiza las herramientas con `afa-cli tools`, en este orden: ruta indicada → `AFA_ADB_PATH` /
+  `AFA_ANDROIDQF_PATH` / `AFA_ALEAPP_PATH` → `tools_external\` → `PATH` (`src/afa/tools/discovery.py`).
+- **AndroidQF 1.8.3 no tiene opciones desatendidas** (`-n`, `-backup`, `-download`, `-intrusion-logs`
+  no existen en esta versión; solo `-s`, `-o`, `-m`, `-l`, `-f`, `-c`, `-v`, `-version`). Sin `-m` ejecuta
+  todos los módulos, incluido `backup` (que requiere interacción en el teléfono), y al final espera
+  "Press Enter to finish". AFA detecta las opciones leyendo `-h`:
+  - si existen, usa una ejecución `-n -backup none -download none -intrusion-logs no`;
+  - si no (1.8.3), ejecuta un módulo seguro por vez (`-m getprop`, `settings`, `environment`, `selinux`,
+    `mounts`, `root_binaries`, `processes`, `services`, `dumpsys`) en subcarpetas separadas, con la
+    entrada estándar cerrada. El backup de SMS no es desatendido en 1.8.3 y AFA lo rechaza.
+  - `packages` no se ejecuta por defecto: en 1.8.3 pregunta si descargar los APK y, sin terminal, falla
+    con código 0 sin generar `packages.json` (comprobado el 12/12/2026). AFA detecta las líneas `ERROR:`
+    de la consola y lo registra como limitación. Las apps se obtienen con la adquisición ADB de AFA.
+- AndroidQF busca `adb` en el `PATH`: AFA antepone la carpeta de su `adb` solo en el entorno del proceso
+  hijo (no toca el `PATH` global). Al terminar cada ejecución AndroidQF detiene el servidor adb.
+- `hashes.csv` de AndroidQF guarda rutas absolutas; el hash de `command.log` se calcula antes de terminar
+  de escribirlo y el de `hashes.csv` con el archivo vacío. AFA trata esas dos discrepancias como esperadas.

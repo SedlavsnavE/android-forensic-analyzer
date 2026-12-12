@@ -1,0 +1,6 @@
+List of devices attached
+DEMO0001               device usb:1-1 product:demo_prod model:DemoPhone_1 device:demo transport_id:1
+DEMO0002               unauthorized usb:1-2 transport_id:2
+DEMO0003               offline transport_id:3
+DEMO0004               no permissions (missing udev rules? user is in the plugdev group); see [http://developer.android.com/tools/device.html]
+

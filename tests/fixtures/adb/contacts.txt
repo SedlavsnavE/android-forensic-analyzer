@@ -1,0 +1,2 @@
+Row: 0 _id=1, contact_id=1, raw_contact_id=1, display_name=Contacto Demo Uno, data1=+00 000 0001, data2=2, data3=NULL
+Row: 1 _id=2, contact_id=2, raw_contact_id=2, display_name=Contacto, Demo Dos, data1=+00 000 0002, data2=1, data3=NULL

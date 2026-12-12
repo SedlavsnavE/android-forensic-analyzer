@@ -99,6 +99,8 @@ class CaseSession:
         self._custody = CustodyRepository(conn, self.case.case_id)
         self.log = logging.getLogger(f"afa.case.{self.case.case_id}")
         self.log.setLevel(logging.INFO)
+        # Los detalles del caso solo van a su log (no a la consola ni al log global).
+        self.log.propagate = False
         self._handler = logging.FileHandler(case_dir / "logs" / "afa.log", encoding="utf-8")
         formato = logging.Formatter("%(asctime)sZ %(levelname)s %(message)s")
         formato.converter = time.gmtime
@@ -276,6 +278,101 @@ class CaseSession:
         )
         return evidencia
 
+    def new_evidence_dir(self) -> tuple[str, Path]:
+        """Reserva ``evidence/<id>/raw/`` para una adquisición que escribe directamente ahí."""
+        evidence_id = nuevo_id()
+        raiz = self.case_dir / "evidence" / evidence_id
+        (raiz / "raw").mkdir(parents=True)
+        return evidence_id, raiz
+
+    def seal_evidence_dir(
+        self,
+        evidence_id: str,
+        *,
+        label: str,
+        evidence_type: EvidenceType,
+        actor: str,
+        original_path: str,
+        acquired_utc: datetime,
+        source_description: str = "",
+        source_commands: dict[str, str] | None = None,
+        expected_hashes: dict[str, str] | None = None,
+        action: CustodyAction = CustodyAction.EVIDENCE_ACQUIRED,
+    ) -> Evidence:
+        """Cierra una carpeta creada con :meth:`new_evidence_dir`.
+
+        ``expected_hashes`` (ruta relativa POSIX → SHA-256) son los hashes calculados al
+        escribir cada archivo; si alguno cambió antes del sellado se aborta.
+        """
+        rel_root = PurePosixPath("evidence", evidence_id)
+        raiz = self.case_dir.joinpath(*rel_root.parts)
+        if not (raiz / "raw").is_dir():
+            raise EvidenceError(f"No existe la carpeta de adquisición {raiz}")
+        if (raiz / MANIFEST_NAME).exists():
+            raise EvidenceError(f"La evidencia {evidence_id} ya está sellada")
+
+        manifiesto = build_manifest(raiz, self.case.case_id, evidence_id, source_commands)
+        actuales = {f.path: f.sha256 for f in manifiesto.files}
+        diferencias = [
+            {"path": ruta, "expected": h, "actual": actuales.get(ruta)}
+            for ruta, h in sorted((expected_hashes or {}).items())
+            if actuales.get(ruta) != h
+        ]
+        if diferencias:
+            self.record(
+                actor,
+                CustodyAction.INTEGRITY_FAILED,
+                evidence_id,
+                {"stage": "seal", "differences": diferencias[:50]},
+            )
+            raise IntegrityError(
+                f"{len(diferencias)} archivos cambiaron entre su escritura y el sellado"
+            )
+
+        ruta_manifiesto = write_manifest(manifiesto, raiz)
+        make_read_only(raiz / "raw")
+        make_read_only(ruta_manifiesto)
+        evidencia = Evidence(
+            evidence_id=evidence_id,
+            case_id=self.case.case_id,
+            label=label,
+            evidence_type=evidence_type,
+            original_path=original_path,
+            stored_path=rel_root.as_posix(),
+            is_directory=True,
+            file_count=len(manifiesto.files),
+            total_size=sum(f.size for f in manifiesto.files),
+            sha256=manifiesto.manifest_sha256,
+            manifest_sha256=manifiesto.manifest_sha256,
+            acquired_utc=acquired_utc,
+            hashed_utc=utc_now(),
+            source_description=source_description,
+        )
+        self._evidence.add(evidencia)
+        self.record(
+            actor,
+            action,
+            evidence_id,
+            {
+                "label": label,
+                "source": original_path,
+                "stored_path": evidencia.stored_path,
+                "acquired_utc": iso_utc(acquired_utc),
+                "file_count": evidencia.file_count,
+            },
+        )
+        self.record(
+            actor,
+            CustodyAction.HASH_COMPUTED,
+            evidence_id,
+            {
+                "target": "acquisition",
+                "manifest_sha256": evidencia.manifest_sha256,
+                "verified_against_write_hashes": len(expected_hashes or {}),
+            },
+        )
+        return evidencia
+
     def verify_evidence(self, evidence_id: str, actor: str) -> VerificationReport:
         """Recalcula los hashes de la copia de trabajo y los compara con el manifiesto."""
         evidencia = self._evidence.get(evidence_id)
@@ -338,7 +435,7 @@ class CaseSession:
         if origen.is_file():
             h = hash_file(origen)
             return _HuellaOriginal({origen.name: h.sha256}, 1, h.size)
-        entradas = hash_tree(origen)
+        entradas = hash_tree(origen, exclude_manifest=False)
         return _HuellaOriginal(
             {f"{origen.name}/{e.path}": e.sha256 for e in entradas},
             len(entradas),

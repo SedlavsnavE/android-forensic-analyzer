@@ -1,0 +1,4 @@
+Packages:
+  Package [com.example.demo] (abc):
+    versionName=1.0
+    firstInstallTime=2025-12-01 10:00:00

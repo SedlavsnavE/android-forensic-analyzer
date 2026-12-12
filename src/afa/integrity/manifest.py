@@ -61,23 +61,32 @@ def relative_posix(path: Path, root: Path) -> str:
     return PurePosixPath(*rel.parts).as_posix()
 
 
-def iter_evidence_files(root: Path) -> list[Path]:
-    """Archivos regulares bajo ``root`` (orden estable), excluido el propio manifiesto.
+def iter_evidence_files(root: Path, exclude_manifest: bool = True) -> list[Path]:
+    """Archivos regulares bajo ``root`` (orden estable).
 
-    Los enlaces simbólicos no se siguen ni se hashean: podrían apuntar fuera de la evidencia.
+    Con ``exclude_manifest`` se omite el ``afa_manifest.json`` de la raíz (el propio
+    manifiesto de la evidencia). Al hashear un **original** a importar no se omite: su
+    manifiesto forma parte de la fuente. Los enlaces simbólicos no se siguen ni se
+    hashean: podrían apuntar fuera de la evidencia.
     """
     return sorted(
         p
         for p in root.rglob("*")
-        if p.is_file() and not p.is_symlink() and not (p.parent == root and p.name == MANIFEST_NAME)
+        if p.is_file()
+        and not p.is_symlink()
+        and not (exclude_manifest and p.parent == root and p.name == MANIFEST_NAME)
     )
 
 
-def hash_tree(root: Path, source_commands: dict[str, str] | None = None) -> list[ManifestFile]:
+def hash_tree(
+    root: Path,
+    source_commands: dict[str, str] | None = None,
+    exclude_manifest: bool = True,
+) -> list[ManifestFile]:
     """Calcula los hashes de todos los archivos de ``root``."""
     comandos = source_commands or {}
     entradas: list[ManifestFile] = []
-    for archivo in iter_evidence_files(root):
+    for archivo in iter_evidence_files(root, exclude_manifest):
         rel = relative_posix(archivo, root)
         hashes = hash_file(archivo)
         mtime = datetime.fromtimestamp(archivo.stat().st_mtime, tz=UTC)

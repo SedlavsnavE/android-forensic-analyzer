@@ -1,0 +1,2 @@
+Error while accessing provider:sms
+java.lang.SecurityException: Permission Denial: reading com.android.providers.telephony.SmsProvider uri content://sms from pid=1234, uid=2000 requires android.permission.READ_SMS
