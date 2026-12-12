@@ -14,7 +14,7 @@ Leyenda: ✅ superado · ⚠️ superado con observaciones · ⏳ pendiente (req
 | Formato | `ruff format --check .` | ✅ todos los archivos formateados |
 | Tipos | `mypy src` | ✅ sin errores (75 módulos) |
 | Pruebas sin dispositivo | `pytest -m "not device" --cov=afa` | ✅ 231 superadas, 2 de dispositivo excluidas; cobertura 95 % |
-| Pruebas con teléfono | `pytest -m device` | ⏳ 2 omitidas: no había teléfono autorizado conectado durante la validación. Se superaron en la Fase 6 con el teléfono de prueba. |
+| Pruebas con teléfono | `pytest -m device` | ✅ 2 superadas (12/12/2026, teléfono de prueba autorizado; Android con depuración USB) |
 | Linux | `.github/workflows/ci.yml` (windows-latest + ubuntu-latest) y `afa.bundle` | ⏳ pendiente de ejecución en Linux |
 
 ## 2. Flujo completo con la interfaz (caso nuevo)
@@ -26,12 +26,12 @@ Pasos: `afa` → **Investigaciones › Nuevo caso** → **Dispositivos** (detect
 | Paso | Resultado |
 |---|---|
 | Crear caso desde la UI | ✅ (prueba `test_ui.py` y capturas `docs/screenshots/02_cases.png`) |
-| Detectar e identificar el dispositivo | ✅ con el teléfono de prueba en la Fase 6 / ⏳ repetir con la UI sobre un caso nuevo |
-| Adquisición ADB desde la UI | ⏳ requiere el teléfono conectado y autorizado |
-| Parseo y análisis | ✅ caso sintético (UI) y caso real AFA-PRUEBA-001 (CLI) |
-| Hallazgos con certeza y severidad | ✅ caso sintético (50) y caso real (58) |
-| Verificación de integridad y custodia | ✅ caso real: 2 evidencias OK, cadena válida |
-| Informe HTML + PDF desde la UI | ✅ vista Informes en segundo plano (`docs/screenshots/15_reports.png`) |
+| Detectar e identificar el dispositivo | ✅ desde la UI (caso AFA-PRUEBA-002): estado `device`, 11 de 11 campos del §5.2 obtenidos |
+| Adquisición ADB desde la UI | ✅ 16/16 pasos con progreso en vivo, 49 archivos sellados, sin limitaciones, 9 s |
+| Parseo y análisis | ✅ caso sintético (UI), caso real AFA-PRUEBA-001 (CLI) y caso real AFA-PRUEBA-002 (UI) |
+| Hallazgos con certeza y severidad | ✅ caso sintético (50), AFA-PRUEBA-001 (58) y AFA-PRUEBA-002 (58: 50 hechos, 7 inferencias, 1 sospecha) |
+| Verificación de integridad y custodia | ✅ AFA-PRUEBA-001: 2 evidencias OK, cadena válida · AFA-PRUEBA-002 (UI): evidencia OK, cadena íntegra |
+| Informe HTML + PDF desde la UI | ✅ caso sintético (`docs/screenshots/15_reports.png`) y AFA-PRUEBA-002: HTML y PDF con integridad previa OK |
 
 Observación: el caso real se creó inicialmente en la carpeta de datos que Windows asigna a la
 app desde la que se ejecutó AFA (almacenamiento virtualizado). Se trasladó a la carpeta del
@@ -42,7 +42,8 @@ usuario (ver sección 5).
 | Escenario | Cómo se probó | Resultado esperado | Resultado |
 |---|---|---|---|
 | Teléfono desconectado durante la adquisición | `test_adquisicion_con_desconexion_a_mitad` (ADB devuelve `device not found` tras 12 comandos) | Los pasos restantes se registran como limitación (`ACQUISITION_LIMITATION`); lo obtenido se sella, es de solo lectura y verifica OK | ✅ |
-| Ídem con el teléfono real (quitar el cable a mitad) | manual | igual que arriba | ⏳ requiere el teléfono |
+| Corte de la conexión ADB con el teléfono real (AFA-PRUEBA-003) | `adb kill-server` en el equipo 3 s después de iniciar `afa-cli acquire` (corta la conexión sin tocar el teléfono) | igual que arriba | ✅ el paso en curso (`dumpsys_package`) falló con código 255 y se registró como `ACQUISITION_LIMITATION`; adb se reinició solo y el resto de pasos continuó; 49 archivos sellados en solo lectura; `verify` OK y cadena válida |
+| Quitar el cable físicamente a mitad | manual | igual que arriba | ⏳ no se hizo: la adquisición completa dura unos 9 s, demasiado poco para coordinarlo a distancia. El comportamiento con desconexión total está cubierto por `test_adquisicion_con_desconexion_a_mitad` |
 | Adquirir sin teléfono conectado | `afa-cli acquire` | Error claro, código 1, sin crear evidencia | ✅ «No hay ningún dispositivo conectado…» |
 | Tiempo agotado en un comando | `test_adquisicion_continua_tras_timeout` | Se documenta y la adquisición continúa | ✅ |
 | Archivo de evidencia modificado | se añadió un byte a `raw/sms.stdout` de un caso sintético | `verify` → FAILED (código 2); `parse` bloqueado; el informe se genera con advertencia destacada (código 2) | ✅ |
@@ -78,8 +79,19 @@ sin redirección a OneDrive).
 | Borrado del original (solo tras volver a hashearlo y coincidir) | ✅ |
 | La ruta nueva es visible fuera de la app (`cmd /c dir`) | ✅ |
 
-## 6. Pendiente para el usuario
+## 6. Prueba final con el teléfono (12/12/2026, Fase 12)
 
-1. Conectar el teléfono y ejecutar `pytest -m device`.
-2. Repetir el flujo de la sección 2 con la UI sobre un caso nuevo, incluida la adquisición ADB.
-3. Desconectar el cable durante una adquisición y comprobar que la evidencia parcial verifica OK.
+Casos reales en `AFA_CASES_DIR` (fuera del repositorio). Solo se registran estados y recuentos.
+
+| Caso | Cómo | Resultado |
+|---|---|---|
+| AFA-PRUEBA-002 | Flujo completo sobre la ventana real de AFA, con un script (Qt offscreen) que ejecuta las mismas acciones que los botones (vistas Investigaciones → Dispositivos → Adquisición → Análisis → Hallazgos → Integridad → Cadena de custodia → Informes) | Recuentos: 98 contactos, 793 SMS, 166 llamadas y 434 apps. Hallazgos: 58 (10 medios, 41 bajos y 7 informativos). 5 verificaciones de integridad OK. Cadena de 12 eventos íntegra. HTML y PDF generados. Ningún error en la UI. |
+| AFA-PRUEBA-003 | Corte de la conexión ADB a mitad (ver sección 3) | Evidencia parcial sellada, `verify` OK y la limitación registrada en la custodia |
+
+Observación: los SMS siguen siendo solo los recibidos (limitación de Google Messages; ver
+`limitaciones_adquisicion.md`).
+
+## 7. Pendiente para el usuario
+
+1. Probar `afa.bundle` en Linux (Arch/CachyOS) y ejecutar `pytest`.
+2. Opcional: quitar el cable físicamente durante una adquisición y comprobar que `verify` da OK.

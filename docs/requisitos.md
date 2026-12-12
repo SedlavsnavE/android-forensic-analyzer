@@ -117,4 +117,4 @@ Leyenda: ✅ cumplido · ⚠️ cumplido con limitación documentada · ⏳ pend
 | Informe §7 (10 secciones) | ✅ | `templates/report.html.j2` y `pdf_report.py` · `test_reporting.py` comprueba las 10 secciones |
 | Calidad | ✅ | Ruff, Mypy estricto y pytest (231 pruebas, cobertura del 95 %), CI en Windows y Ubuntu · [validacion.md](validacion.md) |
 | Linux | ⏳ | CI con ubuntu-latest configurado. Falta ejecutarlo en Arch/CachyOS con `afa.bundle`. |
-| Prueba final con el teléfono | ⏳ | `pytest -m device` y el flujo de la UI con adquisición ADB ([validacion.md §6](validacion.md)) |
+| Prueba final con el teléfono | ✅ | `pytest -m device` (2 superadas), flujo completo en la UI (AFA-PRUEBA-002) y corte de ADB (AFA-PRUEBA-003) ([validacion.md §6](validacion.md)) |
