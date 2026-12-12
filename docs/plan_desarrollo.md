@@ -10,7 +10,7 @@ Estrategia: cada fase entrega algo funcional y probado; primero un flujo complet
 | 2 | Entorno y configuración de Claude Code | `CLAUDE.md`, `pyproject.toml`, scripts de entorno | `check_tools.py` | 12/12 ✓ |
 | 3 | Seis Skills | `.claude/skills/*/SKILL.md` + referencias | `test_estructura.py` | 12/12 ✓ |
 | 4 | Arquitectura y estructura | Paquetes `src/afa/*`, `.gitignore`, licencia | `test_estructura.py`, Ruff | 12/12 ✓ |
-| 5 | Gestión de casos y cadena de custodia | Modelos Pydantic, BD SQLite por caso, hashing SHA-256/MD5/SHA-1, manifiesto, custodia encadenada | unitarias de hash, manifiesto, cadena manipulada | 12/12 |
+| 5 | Gestión de casos y cadena de custodia | Modelos Pydantic, BD SQLite por caso, hashing SHA-256/MD5/SHA-1, manifiesto, custodia encadenada | unitarias de hash, manifiesto, cadena manipulada | 12/12 ✓ |
 | 6 | ADB y adquisición | Adaptador ADB (lista blanca), identificación del dispositivo, adquisición en carpeta `raw/` solo lectura, adaptador AndroidQF, importación | `FakeAdb` con salidas grabadas; `@device` con el teléfono real | 13/12 |
 | 7 | Parsers | getprop, df, pm/dumpsys, content query (contactos/SMS/llamadas), packages.json de AndroidQF, SQLite (contacts2/calllog/mmssms), TSV de ALEAPP | fixtures sintéticos por parser | 13/12 |
 | 8 | Hallazgos y cronología | Estadísticas, cruces contactos↔comunicaciones, apps fuera de Play Store y permisos sensibles, patrones, línea temporal | unitarias por regla | 13/12 |
