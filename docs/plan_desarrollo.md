@@ -14,7 +14,7 @@ Estrategia: cada fase entrega algo funcional y probado; primero un flujo complet
 | 6 | ADB y adquisición | Adaptador ADB (lista blanca), identificación del dispositivo, adquisición en carpeta `raw/` solo lectura, adaptador AndroidQF, importación | `FakeAdb` con salidas grabadas; `@device` con el teléfono real | 12/12 ✓ |
 | 7 | Parsers | getprop, df, pm/dumpsys, content query (contactos/SMS/llamadas), packages.json de AndroidQF, SQLite (contacts2/calllog/mmssms), TSV de ALEAPP | fixtures sintéticos por parser | 12/12 ✓ |
 | 8 | Hallazgos y cronología | Estadísticas, cruces contactos↔comunicaciones, apps fuera de Play Store y permisos sensibles, patrones, línea temporal | unitarias por regla | 12/12 ✓ |
-| 9 | Interfaz gráfica | Ventana principal oscura con las 15 vistas; tareas en segundo plano | pytest-qt (arranque, navegación, flujo básico) | 14/12 |
+| 9 | Interfaz gráfica | Ventana principal oscura con las 15 vistas; tareas en segundo plano | pytest-qt (arranque, navegación, flujo básico) | 12/12 ✓ |
 | 10 | Informes | HTML (Jinja2) y PDF (ReportLab) con las 10 secciones y gráficos | presencia de secciones, escape HTML, PDF válido | 14/12 |
 | 11 | Validación multiplataforma | Ejecución completa en Windows 11 y en Linux; prueba con el teléfono real | suite completa + checklist manual | 14/12 |
 | 12 | Documentación y demo | README final, manuales, capturas, dataset sintético, guion del video y de la sustentación | revisión contra `requisitos.md` | 15/12 |

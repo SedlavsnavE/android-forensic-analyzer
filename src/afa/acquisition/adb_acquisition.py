@@ -60,6 +60,12 @@ PLAN: tuple[AcquisitionStep, ...] = (
     AcquisitionStep("dumpsys_package", "apps", ("dumpsys", "package"), timeout=300.0),
     AcquisitionStep("dumpsys_battery", "system", ("dumpsys", "battery")),
     AcquisitionStep("uptime", "system", ("uptime",)),
+    AcquisitionStep("adb_enabled", "system", ("settings", "get", "global", "adb_enabled")),
+    AcquisitionStep(
+        "development_settings",
+        "system",
+        ("settings", "get", "global", "development_settings_enabled"),
+    ),
     AcquisitionStep(
         "contacts",
         "contacts",

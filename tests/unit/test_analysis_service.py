@@ -85,6 +85,24 @@ def test_analisis_completo(sesion: CaseSession) -> None:
     assert sesion.verify_custody(ACTOR).valid
 
 
+def test_plan_adb_lee_depuracion_y_desarrollador(sesion: CaseSession) -> None:
+    from afa.acquisition.adb_acquisition import PLAN
+
+    pasos = {p.name: p.argv for p in PLAN}
+    assert pasos["adb_enabled"] == ("settings", "get", "global", "adb_enabled")
+    assert pasos["development_settings"][-1] == "development_settings_enabled"
+    _preparar(sesion)
+    ds, _ = load_dataset(sesion)
+    assert ds.prop_value("settings_global", "adb_enabled") == "1"
+    assert ds.prop_value("settings_global", "development_settings_enabled") == "1"
+    res = run_analysis(sesion, ACTOR)
+    por_regla = {h.rule_id: h for h in res.result.findings}
+    usb = por_regla["depuracion_usb_activa"]
+    assert usb.certainty.value == "fact"
+    assert usb.support[0].source_path.endswith("adb_enabled.stdout")
+    assert "opciones_desarrollador_activas" in por_regla
+
+
 def test_configuracion_se_guarda(sesion: CaseSession) -> None:
     _preparar(sesion)
     run_analysis(sesion, ACTOR, AnalysisConfig(disabled_rules=("depuracion_usb_activa",)))

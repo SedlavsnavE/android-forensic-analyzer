@@ -1,0 +1,8 @@
+Current Battery Service state:
+  AC powered: false
+  USB powered: true
+  status: 2
+  health: 2
+  level: 67
+  scale: 100
+  temperature: 291

@@ -1,0 +1,149 @@
+Row: 0 _id=1, number=+999 697 602 795, date=1788364080000, duration=0, type=5, name=Nuria Prueba
+Row: 1 _id=2, number=+999 686 996 602, date=1788374040000, duration=443, type=2, name=Hugo Prueba
+Row: 2 _id=3, number=+999 618 501 291, date=1788383280000, duration=0, type=5, name=NULL
+Row: 3 _id=4, number=+999 610 728 182, date=1788431700000, duration=676, type=2, name=Bruno Patrón
+Row: 4 _id=5, number=+999 679 956 185, date=1788434040000, duration=382, type=2, name=Marta Demo
+Row: 5 _id=6, number=+999 621 508 699, date=1788504840000, duration=0, type=3, name=Nuria Demo
+Row: 6 _id=7, number=+999 663 677 590, date=1788540900000, duration=799, type=1, name=Tomás Test
+Row: 7 _id=8, number=+999 699 755 520, date=1788593160000, duration=231, type=1, name=NULL
+Row: 8 _id=9, number=+999 626 937 150, date=1788658620000, duration=626, type=1, name=Mateo Demo
+Row: 9 _id=10, number=+999 649 661 918, date=1788750120000, duration=788, type=1, name=Laura Test
+Row: 10 _id=11, number=+999 618 764 372, date=1788770400000, duration=594, type=2, name=Sara Boceto
+Row: 11 _id=12, number=+999 655 258 105, date=1788942060000, duration=22, type=2, name=Laura Piloto
+Row: 12 _id=13, number=+999 653 191 670, date=1788973680000, duration=143, type=1, name=Mateo Piloto
+Row: 13 _id=14, number=+999 663 677 590, date=1789047540000, duration=0, type=3, name=Tomás Test
+Row: 14 _id=15, number=+999 672 160 653, date=1789078680000, duration=676, type=1, name=NULL
+Row: 15 _id=16, number=+999 618 501 291, date=1789117920000, duration=0, type=3, name=NULL
+Row: 16 _id=17, number=+999 679 840 605, date=1789258260000, duration=314, type=2, name=NULL
+Row: 17 _id=18, number=+999 686 996 602, date=1789354560000, duration=347, type=1, name=Hugo Prueba
+Row: 18 _id=19, number=+999 655 924 485, date=1789428600000, duration=91, type=2, name=Clara Modelo
+Row: 19 _id=20, number=+999 626 712 997, date=1789622520000, duration=640, type=2, name=Leo Ficticio
+Row: 20 _id=21, number=+999 680 962 848, date=1789726560000, duration=828, type=2, name=Óscar Ficticio
+Row: 21 _id=22, number=+999 680 962 848, date=1789828800000, duration=797, type=1, name=Óscar Ficticio
+Row: 22 _id=23, number=+999 655 258 105, date=1789870560000, duration=243, type=1, name=Laura Piloto
+Row: 23 _id=24, number=+999 629 771 711, date=1789909920000, duration=539, type=1, name=Iván Muestra
+Row: 24 _id=25, number=+999 689 145 869, date=1789969860000, duration=418, type=1, name=Marcos Ficticio
+Row: 25 _id=26, number=+999 618 501 291, date=1789987020000, duration=192, type=2, name=NULL
+Row: 26 _id=27, number=+999 696 580 831, date=1790043480000, duration=0, type=3, name=Hugo Ficticio
+Row: 27 _id=28, number=+999 696 580 831, date=1790109600000, duration=454, type=1, name=Hugo Ficticio
+Row: 28 _id=29, number=+999 649 661 918, date=1790124120000, duration=350, type=2, name=Laura Test
+Row: 29 _id=30, number=+999 692 820 833, date=1790209080000, duration=605, type=1, name=Nuria Muestra
+Row: 30 _id=31, number=+999 662 249 560, date=1790225100000, duration=0, type=3, name=Julia Prueba
+Row: 31 _id=32, number=+999 679 840 605, date=1790287260000, duration=454, type=2, name=NULL
+Row: 32 _id=33, number=+999 674 447 292, date=1790326200000, duration=457, type=2, name=NULL
+Row: 33 _id=34, number=+999 699 755 520, date=1790416680000, duration=360, type=1, name=NULL
+Row: 34 _id=35, number=+999 618 501 291, date=1790470440000, duration=725, type=2, name=NULL
+Row: 35 _id=36, number=+999 626 937 150, date=1790471220000, duration=642, type=1, name=Mateo Demo
+Row: 36 _id=37, number=+999 672 806 837, date=1790503140000, duration=418, type=1, name=Adrián Patrón
+Row: 37 _id=38, number=+999 618 764 372, date=1790536140000, duration=161, type=1, name=Sara Boceto
+Row: 38 _id=39, number=+999 649 661 918, date=1790551920000, duration=283, type=2, name=Laura Test
+Row: 39 _id=40, number=+999 626 937 150, date=1790603880000, duration=595, type=1, name=Mateo Demo
+Row: 40 _id=41, number=+999 621 508 699, date=1790643840000, duration=356, type=2, name=Nuria Demo
+Row: 41 _id=42, number=+999 679 840 605, date=1790651100000, duration=151, type=1, name=NULL
+Row: 42 _id=43, number=+999 679 840 605, date=1790665260000, duration=0, type=5, name=NULL
+Row: 43 _id=44, number=+999 674 447 292, date=1790721840000, duration=0, type=3, name=NULL
+Row: 44 _id=45, number=+999 661 543 307, date=1790792340000, duration=0, type=3, name=Mateo Boceto
+Row: 45 _id=46, number=+999 662 249 560, date=1790868060000, duration=447, type=2, name=Julia Prueba
+Row: 46 _id=47, number=+999 621 508 699, date=1790915160000, duration=630, type=1, name=Nuria Demo
+Row: 47 _id=48, number=+999 696 580 831, date=1791122760000, duration=208, type=2, name=Hugo Ficticio
+Row: 48 _id=49, number=+999 618 764 372, date=1791179940000, duration=0, type=3, name=Sara Boceto
+Row: 49 _id=50, number=+999 679 840 605, date=1791233760000, duration=768, type=2, name=NULL
+Row: 50 _id=51, number=+999 626 712 997, date=1791262800000, duration=844, type=1, name=Leo Ficticio
+Row: 51 _id=52, number=+999 689 669 530, date=1791374760000, duration=103, type=1, name=Óscar Ficticio
+Row: 52 _id=53, number=+999 662 249 560, date=1791414120000, duration=514, type=2, name=Julia Prueba
+Row: 53 _id=54, number=+999 655 924 485, date=1791423300000, duration=0, type=3, name=Clara Modelo
+Row: 54 _id=55, number=+999 618 501 291, date=1791488340000, duration=240, type=2, name=NULL
+Row: 55 _id=56, number=+999 657 472 572, date=1791609420000, duration=149, type=2, name=Nuria Demo
+Row: 56 _id=57, number=+999 610 728 182, date=1791640020000, duration=504, type=2, name=Bruno Patrón
+Row: 57 _id=58, number=+999 672 806 837, date=1791833580000, duration=653, type=1, name=Adrián Patrón
+Row: 58 _id=59, number=+999 692 820 833, date=1791908760000, duration=0, type=3, name=Nuria Muestra
+Row: 59 _id=60, number=+999 689 669 530, date=1791962220000, duration=475, type=2, name=Óscar Ficticio
+Row: 60 _id=61, number=+999 672 160 653, date=1792031640000, duration=176, type=1, name=NULL
+Row: 61 _id=62, number=+999 626 712 997, date=1792118160000, duration=567, type=2, name=Leo Ficticio
+Row: 62 _id=63, number=+999 672 806 837, date=1792142160000, duration=319, type=2, name=Adrián Patrón
+Row: 63 _id=64, number=+999 689 539 581, date=1792149960000, duration=806, type=2, name=Mateo Piloto 12
+Row: 64 _id=65, number=+999 675 762 980, date=1792177860000, duration=64, type=1, name=Elena Ensayo
+Row: 65 _id=66, number=+999 699 755 520, date=1792206840000, duration=0, type=3, name=NULL
+Row: 66 _id=67, number=+999 689 145 869, date=1792249200000, duration=832, type=2, name=Marcos Ficticio
+Row: 67 _id=68, number=+999 621 508 699, date=1792317300000, duration=493, type=1, name=Nuria Demo
+Row: 68 _id=69, number=+999 618 501 291, date=1792330560000, duration=401, type=1, name=NULL
+Row: 69 _id=70, number=+999 699 755 520, date=1792467000000, duration=774, type=1, name=NULL
+Row: 70 _id=71, number=+999 680 962 848, date=1792542780000, duration=789, type=1, name=Óscar Ficticio
+Row: 71 _id=72, number=+999 692 820 833, date=1792544160000, duration=770, type=1, name=Nuria Muestra
+Row: 72 _id=73, number=+999 618 501 291, date=1792552560000, duration=0, type=3, name=NULL
+Row: 73 _id=74, number=+999 626 937 150, date=1792599300000, duration=382, type=2, name=Mateo Demo
+Row: 74 _id=75, number=+999 689 539 581, date=1792602360000, duration=416, type=2, name=Mateo Piloto 12
+Row: 75 _id=76, number=+999 614 951 397, date=1792602360000, duration=42, type=2, name=Marcos Modelo
+Row: 76 _id=77, number=+999 655 924 485, date=1792605300000, duration=149, type=2, name=Clara Modelo
+Row: 77 _id=78, number=+999 626 712 997, date=1792665120000, duration=778, type=1, name=Leo Ficticio
+Row: 78 _id=79, number=+999 614 951 397, date=1792741800000, duration=465, type=1, name=Marcos Modelo
+Row: 79 _id=80, number=+999 692 820 833, date=1792803120000, duration=807, type=2, name=Nuria Muestra
+Row: 80 _id=81, number=+999 610 728 182, date=1792851180000, duration=507, type=2, name=Bruno Patrón
+Row: 81 _id=82, number=+999 655 258 105, date=1793086620000, duration=604, type=2, name=Laura Piloto
+Row: 82 _id=83, number=+999 675 365 563, date=1793277660000, duration=876, type=1, name=Noa Prueba
+Row: 83 _id=84, number=+999 621 508 699, date=1793342340000, duration=104, type=2, name=Nuria Demo
+Row: 84 _id=85, number=+999 672 577 623, date=1793421420000, duration=0, type=3, name=Marcos Test
+Row: 85 _id=86, number=+999 674 447 292, date=1793435820000, duration=558, type=1, name=NULL
+Row: 86 _id=87, number=+999 610 728 182, date=1793525640000, duration=0, type=5, name=Bruno Patrón
+Row: 87 _id=88, number=+999 679 956 185, date=1793549700000, duration=0, type=3, name=Marta Demo
+Row: 88 _id=89, number=+999 618 501 291, date=1793602620000, duration=0, type=3, name=NULL
+Row: 89 _id=90, number=+999 689 669 530, date=1793607540000, duration=698, type=1, name=Óscar Ficticio
+Row: 90 _id=91, number=+999 679 840 605, date=1793643480000, duration=763, type=2, name=NULL
+Row: 91 _id=92, number=+999 618 501 291, date=1793671740000, duration=774, type=2, name=NULL
+Row: 92 _id=93, number=+999 672 577 623, date=1793678580000, duration=396, type=2, name=Marcos Test
+Row: 93 _id=94, number=+999 674 447 292, date=1793721840000, duration=0, type=3, name=NULL
+Row: 94 _id=95, number=+999 679 840 605, date=1793778000000, duration=167, type=1, name=NULL
+Row: 95 _id=96, number=+999 689 145 869, date=1793931420000, duration=520, type=1, name=Marcos Ficticio
+Row: 96 _id=97, number=+999 679 956 185, date=1794011880000, duration=826, type=1, name=Marta Demo
+Row: 97 _id=98, number=+999 689 145 869, date=1794241080000, duration=305, type=2, name=Marcos Ficticio
+Row: 98 _id=99, number=+999 686 996 602, date=1794280200000, duration=0, type=3, name=Hugo Prueba
+Row: 99 _id=100, number=+999 689 669 530, date=1794391200000, duration=2700, type=2, name=Óscar Ficticio
+Row: 100 _id=101, number=+999 679 840 605, date=1794418020000, duration=522, type=2, name=NULL
+Row: 101 _id=102, number=+999 656 304 366, date=1794434040000, duration=558, type=2, name=Marcos Test
+Row: 102 _id=103, number=+999 672 160 653, date=1794455580000, duration=563, type=1, name=NULL
+Row: 103 _id=104, number=+999 662 249 560, date=1794489660000, duration=0, type=3, name=Julia Prueba
+Row: 104 _id=105, number=+999 655 924 485, date=1794499260000, duration=0, type=3, name=Clara Modelo
+Row: 105 _id=106, number=+999 614 951 397, date=1794538440000, duration=0, type=5, name=Marcos Modelo
+Row: 106 _id=107, number=+999 614 951 397, date=1794639960000, duration=207, type=1, name=Marcos Modelo
+Row: 107 _id=108, number=+999 643 895 411, date=1794663480000, duration=499, type=2, name=NULL
+Row: 108 _id=109, number=+999 689 669 530, date=1794722160000, duration=91, type=2, name=Óscar Ficticio
+Row: 109 _id=110, number=+999 692 820 833, date=1794750300000, duration=292, type=2, name=Nuria Muestra
+Row: 110 _id=111, number=+999 697 602 795, date=1794793680000, duration=119, type=1, name=Nuria Prueba
+Row: 111 _id=112, number=+999 643 895 411, date=1794865260000, duration=659, type=1, name=NULL
+Row: 112 _id=113, number=+999 696 580 831, date=1794884220000, duration=297, type=2, name=Hugo Ficticio
+Row: 113 _id=114, number=+999 679 956 185, date=1794903420000, duration=0, type=5, name=Marta Demo
+Row: 114 _id=115, number=+999 610 728 182, date=1794972360000, duration=610, type=1, name=Bruno Patrón
+Row: 115 _id=116, number=+999 680 962 848, date=1795018680000, duration=853, type=1, name=Óscar Ficticio
+Row: 116 _id=117, number=+999 689 145 869, date=1795031820000, duration=224, type=2, name=Marcos Ficticio
+Row: 117 _id=118, number=+999 655 924 485, date=1795044900000, duration=767, type=1, name=Clara Modelo
+Row: 118 _id=119, number=+999 696 580 831, date=1795103160000, duration=871, type=2, name=Hugo Ficticio
+Row: 119 _id=120, number=+999 672 563 366, date=1795137300000, duration=240, type=2, name=NULL
+Row: 120 _id=121, number=+999 653 191 670, date=1795176360000, duration=725, type=1, name=Mateo Piloto
+Row: 121 _id=122, number=+999 699 755 520, date=1795177860000, duration=402, type=1, name=NULL
+Row: 122 _id=123, number=+999 672 563 366, date=1795223700000, duration=240, type=2, name=NULL
+Row: 123 _id=124, number=+999 663 677 590, date=1795244220000, duration=62, type=2, name=Tomás Test
+Row: 124 _id=125, number=+999 629 771 711, date=1795280940000, duration=691, type=1, name=Iván Muestra
+Row: 125 _id=126, number=+999 672 563 366, date=1795310100000, duration=240, type=2, name=NULL
+Row: 126 _id=127, number=+999 675 762 980, date=1795341600000, duration=4200, type=1, name=Elena Ensayo
+Row: 127 _id=128, number=+999 663 677 590, date=1795381740000, duration=0, type=5, name=Tomás Test
+Row: 128 _id=129, number=+999 629 771 711, date=1795382820000, duration=0, type=3, name=Iván Muestra
+Row: 129 _id=130, number=+999 626 712 997, date=1795391700000, duration=533, type=1, name=Leo Ficticio
+Row: 130 _id=131, number=+999 672 563 366, date=1795396500000, duration=240, type=2, name=NULL
+Row: 131 _id=132, number=+999 689 539 581, date=1795398300000, duration=722, type=2, name=Mateo Piloto 12
+Row: 132 _id=133, number=+999 692 820 833, date=1795398540000, duration=789, type=1, name=Nuria Muestra
+Row: 133 _id=134, number=+999 625 741 817, date=1795416060000, duration=0, type=5, name=Hugo Ficticio
+Row: 134 _id=135, number=+999 672 806 837, date=1795570140000, duration=709, type=1, name=Adrián Patrón
+Row: 135 _id=136, number=+999 625 741 817, date=1795578660000, duration=409, type=1, name=Hugo Ficticio
+Row: 136 _id=137, number=+999 692 820 833, date=1795714500000, duration=879, type=1, name=Nuria Muestra
+Row: 137 _id=138, number=+999 675 762 980, date=1795761960000, duration=131, type=1, name=Elena Ensayo
+Row: 138 _id=139, number=+999 689 145 869, date=1795771680000, duration=308, type=1, name=Marcos Ficticio
+Row: 139 _id=140, number=+999 674 447 292, date=1795775460000, duration=703, type=1, name=NULL
+Row: 140 _id=141, number=+999 676 566 169, date=1795852800000, duration=0, type=3, name=NULL
+Row: 141 _id=142, number=+999 676 566 169, date=1795853160000, duration=0, type=3, name=NULL
+Row: 142 _id=143, number=+999 676 566 169, date=1795853520000, duration=0, type=3, name=NULL
+Row: 143 _id=144, number=+999 676 566 169, date=1795853880000, duration=0, type=3, name=NULL
+Row: 144 _id=145, number=+999 676 566 169, date=1795854240000, duration=0, type=3, name=NULL
+Row: 145 _id=146, number=+999 626 712 997, date=1795870080000, duration=626, type=2, name=Leo Ficticio
+Row: 146 _id=147, number=+999 618 764 372, date=1795885680000, duration=0, type=5, name=Sara Boceto
+Row: 147 _id=148, number=+999 696 580 831, date=1795890540000, duration=0, type=3, name=Hugo Ficticio
+Row: 148 _id=149, number=+999 653 191 670, date=1796028240000, duration=473, type=2, name=Mateo Piloto

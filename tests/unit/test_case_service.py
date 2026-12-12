@@ -250,3 +250,22 @@ def test_copia_distinta_del_original_aborta(
     ultimo = sesion.custody_events()[-1]
     assert ultimo.action is CustodyAction.INTEGRITY_FAILED
     assert ultimo.details["stage"] == "copy"
+
+
+def test_peek_y_apertura_sin_registro(sesion: CaseSession) -> None:
+    from afa.core.case_service import CaseService
+    from afa.core.errors import CaseError
+
+    caso = CaseService.peek_case(sesion.case_dir)
+    assert caso.case_number == "AFA-2026-001"
+    antes = len(sesion.custody_events())
+    servicio = CaseService(sesion.case_dir.parent)
+    with servicio.open_case(sesion.case_dir, "Tarea", record_open=False) as otra:
+        otra.log.info("desde la tarea")
+        assert len(otra.custody_events()) == antes
+    sesion.log.info("desde la interfaz")  # el handler compartido sigue vivo
+    lineas = (sesion.case_dir / "logs" / "afa.log").read_text(encoding="utf-8").splitlines()
+    assert sum("desde la tarea" in ln for ln in lineas) == 1  # sin duplicados
+    assert any("desde la interfaz" in ln for ln in lineas)
+    with pytest.raises(CaseError):
+        CaseService.peek_case(sesion.case_dir / "logs")

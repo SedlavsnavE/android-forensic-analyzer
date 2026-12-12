@@ -1,0 +1,2 @@
+List of devices attached
+AFADEMO0001  device usb:1-1 product:afademo model:AFA_Demo_X1 device:afademo transport_id:1

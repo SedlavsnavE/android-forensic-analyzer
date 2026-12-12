@@ -63,6 +63,8 @@ def default_responses() -> dict[tuple[str, ...], tuple[bytes, bytes, int]]:
         ("dumpsys", "package"): ok("dumpsys_package.txt"),
         ("dumpsys", "battery"): ok("dumpsys_battery.txt"),
         ("uptime",): ok("uptime.txt"),
+        ("settings", "get", "global", "adb_enabled"): (b"1\n", b"", 0),
+        ("settings", "get", "global", "development_settings_enabled"): (b"1\n", b"", 0),
         (
             "content",
             "query",

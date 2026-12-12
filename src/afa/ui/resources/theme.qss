@@ -1,0 +1,168 @@
+/* Tema oscuro de AFA. Los marcadores (arroba + nombre) se sustituyen por la paleta de theme.py. */
+
+QWidget {
+    background-color: @bg;
+    color: @text;
+    font-family: "Segoe UI", "Noto Sans", "DejaVu Sans", sans-serif;
+    font-size: 10pt;
+}
+
+QMainWindow::separator { background: @border; width: 1px; }
+
+#Sidebar {
+    background-color: @panel;
+    border: none;
+    border-right: 1px solid @border;
+    outline: none;
+    padding-top: 6px;
+}
+#Sidebar::item {
+    padding: 9px 14px;
+    border-left: 3px solid transparent;
+    color: @muted;
+}
+#Sidebar::item:hover { background-color: @panel_alt; color: @text; }
+#Sidebar::item:selected {
+    background-color: @panel_alt;
+    color: @text;
+    border-left: 3px solid @accent;
+}
+
+#Brand {
+    background-color: @panel;
+    color: @text;
+    font-size: 13pt;
+    font-weight: 600;
+    padding: 14px 14px 8px 14px;
+    border-right: 1px solid @border;
+}
+
+#ViewTitle { font-size: 15pt; font-weight: 600; padding: 2px 0 6px 0; }
+#Subtitle, #Muted { color: @muted; }
+
+#Banner {
+    border-radius: 4px;
+    padding: 8px 12px;
+    font-weight: 600;
+}
+#Banner[level="ok"] { background-color: #173528; color: @ok; border: 1px solid @ok; }
+#Banner[level="warn"] { background-color: #3a2f17; color: @warn; border: 1px solid @warn; }
+#Banner[level="error"] { background-color: #3a1a1f; color: @error; border: 1px solid @error; }
+#Banner[level="info"] { background-color: #172a3a; color: @accent; border: 1px solid @accent; }
+
+#Card {
+    background-color: @panel;
+    border: 1px solid @border;
+    border-radius: 6px;
+}
+#CardValue { font-size: 20pt; font-weight: 600; background: transparent; }
+#CardLabel { color: @muted; background: transparent; }
+
+QGroupBox {
+    background-color: @panel;
+    border: 1px solid @border;
+    border-radius: 6px;
+    margin-top: 14px;
+    padding: 10px 8px 8px 8px;
+}
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 10px;
+    padding: 0 4px;
+    color: @muted;
+}
+QGroupBox QWidget { background-color: transparent; }
+
+QPushButton {
+    background-color: @panel_alt;
+    border: 1px solid @border;
+    border-radius: 4px;
+    padding: 6px 14px;
+}
+QPushButton:hover { border-color: @accent; }
+QPushButton:pressed { background-color: @border; }
+QPushButton:disabled { color: @muted; border-color: @panel_alt; }
+QPushButton#Primary { background-color: #1f4f6e; border-color: @accent; }
+QPushButton#Primary:hover { background-color: #26607f; }
+QPushButton#Danger { border-color: @error; }
+
+QLineEdit, QPlainTextEdit, QTextEdit, QTextBrowser, QComboBox, QDateEdit, QDateTimeEdit,
+QSpinBox {
+    background-color: @panel;
+    border: 1px solid @border;
+    border-radius: 4px;
+    padding: 4px 6px;
+    selection-background-color: #1f4f6e;
+}
+QLineEdit:focus, QPlainTextEdit:focus, QComboBox:focus { border-color: @accent; }
+QPlainTextEdit#Log, QPlainTextEdit#Viewer {
+    font-family: "Cascadia Mono", "Consolas", "DejaVu Sans Mono", monospace;
+    font-size: 9pt;
+}
+QComboBox QAbstractItemView { background-color: @panel; border: 1px solid @border; }
+
+QTableView, QTreeView, QListWidget {
+    background-color: @panel;
+    alternate-background-color: #1e232b;
+    border: 1px solid @border;
+    gridline-color: @border;
+    selection-background-color: #1f4f6e;
+    selection-color: @text;
+}
+QHeaderView::section {
+    background-color: @panel_alt;
+    color: @muted;
+    border: none;
+    border-right: 1px solid @border;
+    border-bottom: 1px solid @border;
+    padding: 5px 6px;
+    font-weight: 600;
+}
+QTableCornerButton::section { background-color: @panel_alt; border: none; }
+
+QTabWidget::pane { border: 1px solid @border; border-radius: 4px; }
+QTabBar::tab {
+    background: @panel;
+    border: 1px solid @border;
+    padding: 6px 14px;
+    margin-right: 2px;
+    color: @muted;
+}
+QTabBar::tab:selected { color: @text; border-bottom: 2px solid @accent; }
+
+QProgressBar {
+    background-color: @panel;
+    border: 1px solid @border;
+    border-radius: 4px;
+    text-align: center;
+    height: 16px;
+}
+QProgressBar::chunk { background-color: @accent; border-radius: 3px; }
+
+QStatusBar { background-color: @panel; border-top: 1px solid @border; color: @muted; }
+QStatusBar QLabel { background: transparent; padding: 0 8px; }
+QStatusBar QLabel#IntegrityOk { color: @ok; }
+QStatusBar QLabel#IntegrityBad { color: @error; font-weight: 600; }
+
+QScrollBar:vertical { background: @bg; width: 10px; }
+QScrollBar::handle:vertical { background: @border; border-radius: 4px; min-height: 24px; }
+QScrollBar:horizontal { background: @bg; height: 10px; }
+QScrollBar::handle:horizontal { background: @border; border-radius: 4px; min-width: 24px; }
+QScrollBar::add-line, QScrollBar::sub-line { width: 0; height: 0; }
+
+QSplitter::handle { background-color: @border; }
+QToolTip { background-color: @panel_alt; color: @text; border: 1px solid @border; }
+QCheckBox, QRadioButton { background: transparent; spacing: 6px; }
+QCheckBox::indicator, QRadioButton::indicator {
+    width: 13px;
+    height: 13px;
+    border: 1px solid @muted;
+    background-color: @panel;
+}
+QCheckBox::indicator { border-radius: 3px; }
+QRadioButton::indicator { border-radius: 7px; }
+QCheckBox::indicator:checked, QRadioButton::indicator:checked {
+    background-color: @accent;
+    border-color: @accent;
+}
+QCheckBox::indicator:hover, QRadioButton::indicator:hover { border-color: @accent; }

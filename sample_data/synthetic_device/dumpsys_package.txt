@@ -1,0 +1,1271 @@
+Packages:
+  Package [com.android.android] (e345afd2):
+    appId=1000
+    codePath=/system/app/android
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.settings] (c836b651):
+    appId=1000
+    codePath=/system/app/settings
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.phone] (6a0f987a):
+    appId=1000
+    codePath=/system/app/phone
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.systemui] (b84bf81b):
+    appId=1000
+    codePath=/system/app/systemui
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.launcher3] (f73bd20e):
+    appId=1000
+    codePath=/system/app/launcher3
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.providers.contacts] (ed88a12e):
+    appId=1000
+    codePath=/system/app/contacts
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.providers.telephony] (440a49a2):
+    appId=1000
+    codePath=/system/app/telephony
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.providers.media] (5d647dd9):
+    appId=1000
+    codePath=/system/app/media
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.providers.downloads] (5e774148):
+    appId=1000
+    codePath=/system/app/downloads
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.providers.calendar] (b061151b):
+    appId=1000
+    codePath=/system/app/calendar
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.bluetooth] (26583589):
+    appId=1000
+    codePath=/system/app/bluetooth
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.nfc] (8c87efed):
+    appId=1000
+    codePath=/system/app/nfc
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.camera2] (1b7d4f93):
+    appId=1000
+    codePath=/system/app/camera2
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.gallery3d] (73559699):
+    appId=1000
+    codePath=/system/app/gallery3d
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.dialer] (9acfa247):
+    appId=1000
+    codePath=/system/app/dialer
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.messaging] (195a9e2a):
+    appId=1000
+    codePath=/system/app/messaging
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.contacts] (1e3303e7):
+    appId=1000
+    codePath=/system/app/contacts
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.calendar] (43dab7d2):
+    appId=1000
+    codePath=/system/app/calendar
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.deskclock] (4f283232):
+    appId=1000
+    codePath=/system/app/deskclock
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.calculator] (c58047fe):
+    appId=1000
+    codePath=/system/app/calculator
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.documentsui] (45206303):
+    appId=1000
+    codePath=/system/app/documentsui
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.packageinstaller] (7d17e962):
+    appId=1000
+    codePath=/system/app/packageinstaller
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.permissioncontroller] (64c3056f):
+    appId=1000
+    codePath=/system/app/permissioncontroller
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.inputmethod.latin] (cddb0666):
+    appId=1000
+    codePath=/system/app/latin
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.printspooler] (4a15e436):
+    appId=1000
+    codePath=/system/app/printspooler
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.shell] (6bd2bd5a):
+    appId=1000
+    codePath=/system/app/shell
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.wallpaper.livepicker] (da199114):
+    appId=1000
+    codePath=/system/app/livepicker
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.location.fused] (1e39be03):
+    appId=1000
+    codePath=/system/app/fused
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.networkstack] (0c941777):
+    appId=1000
+    codePath=/system/app/networkstack
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.captiveportallogin] (c84b92c1):
+    appId=1000
+    codePath=/system/app/captiveportallogin
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.vpndialogs] (e97d4a10):
+    appId=1000
+    codePath=/system/app/vpndialogs
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.keychain] (4753a58c):
+    appId=1000
+    codePath=/system/app/keychain
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.externalstorage] (fbe83d0b):
+    appId=1000
+    codePath=/system/app/externalstorage
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.backupconfirm] (11af680b):
+    appId=1000
+    codePath=/system/app/backupconfirm
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.sharedstoragebackup] (860c30bd):
+    appId=1000
+    codePath=/system/app/sharedstoragebackup
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.emergency] (d1923556):
+    appId=1000
+    codePath=/system/app/emergency
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.cellbroadcastreceiver] (d7542870):
+    appId=1000
+    codePath=/system/app/cellbroadcastreceiver
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.se] (3d9c53bd):
+    appId=1000
+    codePath=/system/app/se
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.stk] (ee56272f):
+    appId=1000
+    codePath=/system/app/stk
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.mtp] (728b60b9):
+    appId=1000
+    codePath=/system/app/mtp
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.companiondevicemanager] (bb955267):
+    appId=1000
+    codePath=/system/app/companiondevicemanager
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.credentialmanager] (04236593):
+    appId=1000
+    codePath=/system/app/credentialmanager
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.healthconnect.controller] (540d5232):
+    appId=1000
+    codePath=/system/app/controller
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.managedprovisioning] (6f4d6cc9):
+    appId=1000
+    codePath=/system/app/managedprovisioning
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.wallpapercropper] (d9e22634):
+    appId=1000
+    codePath=/system/app/wallpapercropper
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.soundpicker] (5719e875):
+    appId=1000
+    codePath=/system/app/soundpicker
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.storagemanager] (185cda8d):
+    appId=1000
+    codePath=/system/app/storagemanager
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.traceur] (9dc60c0b):
+    appId=1000
+    codePath=/system/app/traceur
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.dreams.basic] (1cce665c):
+    appId=1000
+    codePath=/system/app/basic
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.egg] (9ea4f554):
+    appId=1000
+    codePath=/system/app/egg
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.simappdialog] (b346c0fa):
+    appId=1000
+    codePath=/system/app/simappdialog
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.carrierconfig] (0a55bd6a):
+    appId=1000
+    codePath=/system/app/carrierconfig
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.ons] (582b1fb6):
+    appId=1000
+    codePath=/system/app/ons
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.hotspot2.osulogin] (d1f2a067):
+    appId=1000
+    codePath=/system/app/osulogin
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.bips] (e55c6f36):
+    appId=1000
+    codePath=/system/app/bips
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.smspush] (457343d4):
+    appId=1000
+    codePath=/system/app/smspush
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.proxyhandler] (44e60de0):
+    appId=1000
+    codePath=/system/app/proxyhandler
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.htmlviewer] (d86af71a):
+    appId=1000
+    codePath=/system/app/htmlviewer
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.musicfx] (82af1516):
+    appId=1000
+    codePath=/system/app/musicfx
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.statementservice] (3abc83fa):
+    appId=1000
+    codePath=/system/app/statementservice
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.dynsystem] (00d0ed66):
+    appId=1000
+    codePath=/system/app/dynsystem
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.localtransport] (fbb7a260):
+    appId=1000
+    codePath=/system/app/localtransport
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.pacprocessor] (50983c9f):
+    appId=1000
+    codePath=/system/app/pacprocessor
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.certinstaller] (38458b48):
+    appId=1000
+    codePath=/system/app/certinstaller
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.devicediagnostics] (20f7cc79):
+    appId=1000
+    codePath=/system/app/devicediagnostics
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.intentresolver] (65e1acea):
+    appId=1000
+    codePath=/system/app/intentresolver
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.wifi.resources] (433af174):
+    appId=1000
+    codePath=/system/app/resources
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.theme.icon.circle] (da59f591):
+    appId=1000
+    codePath=/system/app/circle
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.theme.icon.square] (c30df841):
+    appId=1000
+    codePath=/system/app/square
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.theme.font.serif] (1e107301):
+    appId=1000
+    codePath=/system/app/serif
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.overlay.navbar.gestural] (a7744274):
+    appId=1000
+    codePath=/system/app/gestural
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.overlay.navbar.threebutton] (234ca6cb):
+    appId=1000
+    codePath=/system/app/threebutton
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.android.overlay.display.cutout] (7ef41b04):
+    appId=1000
+    codePath=/system/app/cutout
+    versionCode=35 minSdk=35 targetSdk=35
+    versionName=15
+    flags=[ SYSTEM HAS_CODE ]
+    timeStamp=2026-01-01 00:00:00
+    lastUpdateTime=2026-01-01 00:00:00
+    installerPackageName=null
+  Package [com.demo.mensajeria] (0000a000):
+    appId=10101
+    codePath=/data/app/~~demo0/com.demo.mensajeria-1
+    versionCode=10 minSdk=26 targetSdk=35
+    versionName=1.0.0
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    timeStamp=2026-11-29 11:00:00
+    lastUpdateTime=2026-11-30 11:00:00
+    installerPackageName=com.android.vending
+    install permissions:
+      android.permission.INTERNET: granted=true
+    User 0: ceDataInode=1 installed=true hidden=false
+      firstInstallTime=2026-11-29 11:00:00
+      runtime permissions:
+        android.permission.READ_CONTACTS: granted=true, flags=[ USER_SET ]
+        android.permission.CAMERA: granted=true, flags=[ USER_SET ]
+        android.permission.RECORD_AUDIO: granted=true, flags=[ USER_SET ]
+  Package [com.demo.mapas] (0000a001):
+    appId=10102
+    codePath=/data/app/~~demo1/com.demo.mapas-1
+    versionCode=11 minSdk=26 targetSdk=35
+    versionName=1.1.0
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    timeStamp=2026-11-19 10:00:00
+    lastUpdateTime=2026-11-30 10:00:00
+    installerPackageName=com.android.vending
+    install permissions:
+      android.permission.INTERNET: granted=true
+    User 0: ceDataInode=1 installed=true hidden=false
+      firstInstallTime=2026-11-19 10:00:00
+      runtime permissions:
+        android.permission.ACCESS_FINE_LOCATION: granted=true, flags=[ USER_SET ]
+        android.permission.ACCESS_COARSE_LOCATION: granted=true, flags=[ USER_SET ]
+  Package [com.demo.banco] (0000a002):
+    appId=10103
+    codePath=/data/app/~~demo2/com.demo.banco-1
+    versionCode=12 minSdk=26 targetSdk=35
+    versionName=1.2.0
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    timeStamp=2026-11-10 09:00:00
+    lastUpdateTime=2026-11-23 09:00:00
+    installerPackageName=com.android.vending
+    install permissions:
+      android.permission.INTERNET: granted=true
+    User 0: ceDataInode=1 installed=true hidden=false
+      firstInstallTime=2026-11-10 09:00:00
+      runtime permissions:
+        android.permission.CAMERA: granted=true, flags=[ USER_SET ]
+  Package [com.demo.fotos] (0000a003):
+    appId=10104
+    codePath=/data/app/~~demo3/com.demo.fotos-1
+    versionCode=13 minSdk=26 targetSdk=35
+    versionName=1.3.0
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    timeStamp=2026-11-01 08:00:00
+    lastUpdateTime=2026-11-09 08:00:00
+    installerPackageName=com.android.vending
+    install permissions:
+      android.permission.INTERNET: granted=true
+    User 0: ceDataInode=1 installed=true hidden=false
+      firstInstallTime=2026-11-01 08:00:00
+      runtime permissions:
+        android.permission.CAMERA: granted=true, flags=[ USER_SET ]
+        android.permission.READ_MEDIA_IMAGES: granted=true, flags=[ USER_SET ]
+  Package [com.demo.musica] (0000a004):
+    appId=10105
+    codePath=/data/app/~~demo4/com.demo.musica-1
+    versionCode=14 minSdk=26 targetSdk=35
+    versionName=1.4.0
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    timeStamp=2026-11-25 07:00:00
+    lastUpdateTime=2026-11-30 07:00:00
+    installerPackageName=com.android.vending
+    install permissions:
+      android.permission.INTERNET: granted=true
+    User 0: ceDataInode=1 installed=true hidden=false
+      firstInstallTime=2026-11-25 07:00:00
+      runtime permissions:
+        android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SET ]
+  Package [com.demo.notas] (0000a005):
+    appId=10106
+    codePath=/data/app/~~demo5/com.demo.notas-1
+    versionCode=15 minSdk=26 targetSdk=35
+    versionName=1.5.0
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    timeStamp=2026-10-14 07:00:00
+    lastUpdateTime=2026-10-18 07:00:00
+    installerPackageName=com.android.vending
+    install permissions:
+      android.permission.INTERNET: granted=true
+    User 0: ceDataInode=1 installed=true hidden=false
+      firstInstallTime=2026-10-14 07:00:00
+      runtime permissions:
+  Package [com.demo.correo] (0000a006):
+    appId=10107
+    codePath=/data/app/~~demo6/com.demo.correo-1
+    versionCode=16 minSdk=26 targetSdk=35
+    versionName=1.6.0
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    timeStamp=2026-10-05 06:00:00
+    lastUpdateTime=2026-10-25 05:00:00
+    installerPackageName=com.android.vending
+    install permissions:
+      android.permission.INTERNET: granted=true
+    User 0: ceDataInode=1 installed=true hidden=false
+      firstInstallTime=2026-10-05 06:00:00
+      runtime permissions:
+        android.permission.READ_CONTACTS: granted=true, flags=[ USER_SET ]
+        android.permission.GET_ACCOUNTS: granted=true, flags=[ USER_SET ]
+  Package [com.demo.tiempo] (0000a007):
+    appId=10108
+    codePath=/data/app/~~demo7/com.demo.tiempo-1
+    versionCode=17 minSdk=26 targetSdk=35
+    versionName=1.7.0
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    timeStamp=2026-09-26 05:00:00
+    lastUpdateTime=2026-10-14 05:00:00
+    installerPackageName=com.android.vending
+    install permissions:
+      android.permission.INTERNET: granted=true
+    User 0: ceDataInode=1 installed=true hidden=false
+      firstInstallTime=2026-09-26 05:00:00
+      runtime permissions:
+        android.permission.ACCESS_COARSE_LOCATION: granted=true, flags=[ USER_SET ]
+  Package [com.demo.red.social] (0000a008):
+    appId=10109
+    codePath=/data/app/~~demo8/com.demo.red.social-1
+    versionCode=18 minSdk=26 targetSdk=35
+    versionName=1.8.0
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    timeStamp=2026-11-21 03:00:00
+    lastUpdateTime=2026-11-23 03:00:00
+    installerPackageName=com.android.vending
+    install permissions:
+      android.permission.INTERNET: granted=true
+    User 0: ceDataInode=1 installed=true hidden=false
+      firstInstallTime=2026-11-21 03:00:00
+      runtime permissions:
+        android.permission.CAMERA: granted=true, flags=[ USER_SET ]
+        android.permission.RECORD_AUDIO: granted=true, flags=[ USER_SET ]
+        android.permission.READ_CONTACTS: granted=true, flags=[ USER_SET ]
+  Package [com.demo.video] (0000a009):
+    appId=10110
+    codePath=/data/app/~~demo9/com.demo.video-1
+    versionCode=19 minSdk=26 targetSdk=35
+    versionName=1.9.0
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    timeStamp=2026-09-08 03:00:00
+    lastUpdateTime=2026-09-13 03:00:00
+    installerPackageName=com.android.vending
+    install permissions:
+      android.permission.INTERNET: granted=true
+    User 0: ceDataInode=1 installed=true hidden=false
+      firstInstallTime=2026-09-08 03:00:00
+      runtime permissions:
+  Package [com.demo.compras] (0000a00a):
+    appId=10111
+    codePath=/data/app/~~demo10/com.demo.compras-1
+    versionCode=20 minSdk=26 targetSdk=35
+    versionName=1.10.0
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    timeStamp=2026-08-30 02:00:00
+    lastUpdateTime=2026-09-16 02:00:00
+    installerPackageName=com.android.vending
+    install permissions:
+      android.permission.INTERNET: granted=true
+    User 0: ceDataInode=1 installed=true hidden=false
+      firstInstallTime=2026-08-30 02:00:00
+      runtime permissions:
+        android.permission.ACCESS_COARSE_LOCATION: granted=true, flags=[ USER_SET ]
+  Package [com.demo.taxi] (0000a00b):
+    appId=10112
+    codePath=/data/app/~~demo11/com.demo.taxi-1
+    versionCode=21 minSdk=26 targetSdk=35
+    versionName=1.11.0
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    timeStamp=2026-08-21 01:00:00
+    lastUpdateTime=2026-08-22 01:00:00
+    installerPackageName=com.android.vending
+    install permissions:
+      android.permission.INTERNET: granted=true
+    User 0: ceDataInode=1 installed=true hidden=false
+      firstInstallTime=2026-08-21 01:00:00
+      runtime permissions:
+        android.permission.ACCESS_FINE_LOCATION: granted=true, flags=[ USER_SET ]
+        android.permission.CALL_PHONE: granted=true, flags=[ USER_SET ]
+  Package [com.demo.deporte] (0000a00c):
+    appId=10113
+    codePath=/data/app/~~demo12/com.demo.deporte-1
+    versionCode=22 minSdk=26 targetSdk=35
+    versionName=1.12.0
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    timeStamp=2026-11-16 23:00:00
+    lastUpdateTime=2026-11-29 23:00:00
+    installerPackageName=com.android.vending
+    install permissions:
+      android.permission.INTERNET: granted=true
+    User 0: ceDataInode=1 installed=true hidden=false
+      firstInstallTime=2026-11-16 23:00:00
+      runtime permissions:
+        android.permission.ACCESS_FINE_LOCATION: granted=true, flags=[ USER_SET ]
+        android.permission.ACTIVITY_RECOGNITION: granted=true, flags=[ USER_SET ]
+  Package [com.demo.lector] (0000a00d):
+    appId=10114
+    codePath=/data/app/~~demo13/com.demo.lector-1
+    versionCode=23 minSdk=26 targetSdk=35
+    versionName=1.13.0
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    timeStamp=2026-08-02 23:00:00
+    lastUpdateTime=2026-08-18 23:00:00
+    installerPackageName=com.android.vending
+    install permissions:
+      android.permission.INTERNET: granted=true
+    User 0: ceDataInode=1 installed=true hidden=false
+      firstInstallTime=2026-08-02 23:00:00
+      runtime permissions:
+  Package [com.demo.traductor] (0000a00e):
+    appId=10115
+    codePath=/data/app/~~demo14/com.demo.traductor-1
+    versionCode=24 minSdk=26 targetSdk=35
+    versionName=1.14.0
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    timeStamp=2026-07-24 22:00:00
+    lastUpdateTime=2026-08-01 22:00:00
+    installerPackageName=com.android.vending
+    install permissions:
+      android.permission.INTERNET: granted=true
+    User 0: ceDataInode=1 installed=true hidden=false
+      firstInstallTime=2026-07-24 22:00:00
+      runtime permissions:
+        android.permission.RECORD_AUDIO: granted=true, flags=[ USER_SET ]
+        android.permission.CAMERA: granted=true, flags=[ USER_SET ]
+  Package [com.demo.escaner] (0000a00f):
+    appId=10116
+    codePath=/data/app/~~demo15/com.demo.escaner-1
+    versionCode=25 minSdk=26 targetSdk=35
+    versionName=1.15.0
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    timeStamp=2026-07-15 21:00:00
+    lastUpdateTime=2026-07-25 21:00:00
+    installerPackageName=com.android.vending
+    install permissions:
+      android.permission.INTERNET: granted=true
+    User 0: ceDataInode=1 installed=true hidden=false
+      firstInstallTime=2026-07-15 21:00:00
+      runtime permissions:
+        android.permission.CAMERA: granted=true, flags=[ USER_SET ]
+  Package [com.demo.agenda] (0000a010):
+    appId=10117
+    codePath=/data/app/~~demo16/com.demo.agenda-1
+    versionCode=26 minSdk=26 targetSdk=35
+    versionName=1.16.0
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    timeStamp=2026-11-12 19:00:00
+    lastUpdateTime=2026-11-29 19:00:00
+    installerPackageName=com.android.vending
+    install permissions:
+      android.permission.INTERNET: granted=true
+    User 0: ceDataInode=1 installed=true hidden=false
+      firstInstallTime=2026-11-12 19:00:00
+      runtime permissions:
+        android.permission.READ_CALENDAR: granted=true, flags=[ USER_SET ]
+  Package [com.demo.juego.puzle] (0000a011):
+    appId=10118
+    codePath=/data/app/~~demo17/com.demo.juego.puzle-1
+    versionCode=27 minSdk=26 targetSdk=35
+    versionName=1.17.0
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    timeStamp=2026-06-27 19:00:00
+    lastUpdateTime=2026-07-13 19:00:00
+    installerPackageName=com.android.vending
+    install permissions:
+      android.permission.INTERNET: granted=true
+    User 0: ceDataInode=1 installed=true hidden=false
+      firstInstallTime=2026-06-27 19:00:00
+      runtime permissions:
+  Package [com.demo.juego.cartas] (0000a012):
+    appId=10119
+    codePath=/data/app/~~demo18/com.demo.juego.cartas-1
+    versionCode=28 minSdk=26 targetSdk=35
+    versionName=1.18.0
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    timeStamp=2026-06-18 18:00:00
+    lastUpdateTime=2026-06-28 18:00:00
+    installerPackageName=com.android.vending
+    install permissions:
+      android.permission.INTERNET: granted=true
+    User 0: ceDataInode=1 installed=true hidden=false
+      firstInstallTime=2026-06-18 18:00:00
+      runtime permissions:
+  Package [com.demo.podcast] (0000a013):
+    appId=10120
+    codePath=/data/app/~~demo19/com.demo.podcast-1
+    versionCode=29 minSdk=26 targetSdk=35
+    versionName=1.19.0
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    timeStamp=2026-06-09 17:00:00
+    lastUpdateTime=2026-06-10 17:00:00
+    installerPackageName=com.android.vending
+    install permissions:
+      android.permission.INTERNET: granted=true
+    User 0: ceDataInode=1 installed=true hidden=false
+      firstInstallTime=2026-06-09 17:00:00
+      runtime permissions:
+  Package [com.demo.nube] (0000a014):
+    appId=10121
+    codePath=/data/app/~~demo20/com.demo.nube-1
+    versionCode=30 minSdk=26 targetSdk=35
+    versionName=1.20.0
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    timeStamp=2026-11-08 15:00:00
+    lastUpdateTime=2026-11-08 15:00:00
+    installerPackageName=com.android.vending
+    install permissions:
+      android.permission.INTERNET: granted=true
+    User 0: ceDataInode=1 installed=true hidden=false
+      firstInstallTime=2026-11-08 15:00:00
+      runtime permissions:
+        android.permission.READ_MEDIA_IMAGES: granted=true, flags=[ USER_SET ]
+  Package [com.demo.vpn] (0000a015):
+    appId=10122
+    codePath=/data/app/~~demo21/com.demo.vpn-1
+    versionCode=31 minSdk=26 targetSdk=35
+    versionName=1.21.0
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    timeStamp=2026-05-22 15:00:00
+    lastUpdateTime=2026-06-11 15:00:00
+    installerPackageName=com.android.vending
+    install permissions:
+      android.permission.INTERNET: granted=true
+    User 0: ceDataInode=1 installed=true hidden=false
+      firstInstallTime=2026-05-22 15:00:00
+      runtime permissions:
+  Package [com.demo.linterna] (0000a016):
+    appId=10123
+    codePath=/data/app/~~demo22/com.demo.linterna-1
+    versionCode=32 minSdk=26 targetSdk=35
+    versionName=1.22.0
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    timeStamp=2026-05-13 14:00:00
+    lastUpdateTime=2026-05-20 14:00:00
+    installerPackageName=com.android.vending
+    install permissions:
+      android.permission.INTERNET: granted=true
+    User 0: ceDataInode=1 installed=true hidden=false
+      firstInstallTime=2026-05-13 14:00:00
+      runtime permissions:
+        android.permission.CAMERA: granted=true, flags=[ USER_SET ]
+  Package [com.demo.recetas] (0000a017):
+    appId=10124
+    codePath=/data/app/~~demo23/com.demo.recetas-1
+    versionCode=33 minSdk=26 targetSdk=35
+    versionName=1.23.0
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    timeStamp=2026-05-04 13:00:00
+    lastUpdateTime=2026-05-19 13:00:00
+    installerPackageName=com.android.vending
+    install permissions:
+      android.permission.INTERNET: granted=true
+    User 0: ceDataInode=1 installed=true hidden=false
+      firstInstallTime=2026-05-04 13:00:00
+      runtime permissions:
+  Package [com.demo.idiomas] (0000a018):
+    appId=10125
+    codePath=/data/app/~~demo24/com.demo.idiomas-1
+    versionCode=34 minSdk=26 targetSdk=35
+    versionName=1.24.0
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    timeStamp=2026-11-04 11:00:00
+    lastUpdateTime=2026-11-05 11:00:00
+    installerPackageName=com.android.vending
+    install permissions:
+      android.permission.INTERNET: granted=true
+    User 0: ceDataInode=1 installed=true hidden=false
+      firstInstallTime=2026-11-04 11:00:00
+      runtime permissions:
+        android.permission.RECORD_AUDIO: granted=true, flags=[ USER_SET ]
+  Package [com.demo.citas] (0000a019):
+    appId=10126
+    codePath=/data/app/~~demo25/com.demo.citas-1
+    versionCode=35 minSdk=26 targetSdk=35
+    versionName=1.25.0
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    timeStamp=2026-04-16 11:00:00
+    lastUpdateTime=2026-04-23 11:00:00
+    installerPackageName=com.android.vending
+    install permissions:
+      android.permission.INTERNET: granted=true
+    User 0: ceDataInode=1 installed=true hidden=false
+      firstInstallTime=2026-04-16 11:00:00
+      runtime permissions:
+        android.permission.ACCESS_FINE_LOCATION: granted=true, flags=[ USER_SET ]
+        android.permission.CAMERA: granted=true, flags=[ USER_SET ]
+  Package [com.demo.llamadas.bloqueo] (0000a01a):
+    appId=10127
+    codePath=/data/app/~~demo26/com.demo.llamadas.bloqueo-1
+    versionCode=36 minSdk=26 targetSdk=35
+    versionName=1.26.0
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    timeStamp=2026-04-07 10:00:00
+    lastUpdateTime=2026-04-23 10:00:00
+    installerPackageName=com.android.vending
+    install permissions:
+      android.permission.INTERNET: granted=true
+    User 0: ceDataInode=1 installed=true hidden=false
+      firstInstallTime=2026-04-07 10:00:00
+      runtime permissions:
+        android.permission.READ_CALL_LOG: granted=true, flags=[ USER_SET ]
+        android.permission.READ_CONTACTS: granted=true, flags=[ USER_SET ]
+  Package [com.demo.sms.backup] (0000a01b):
+    appId=10128
+    codePath=/data/app/~~demo27/com.demo.sms.backup-1
+    versionCode=37 minSdk=26 targetSdk=35
+    versionName=1.27.0
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    timeStamp=2026-03-29 09:00:00
+    lastUpdateTime=2026-04-02 09:00:00
+    installerPackageName=com.android.vending
+    install permissions:
+      android.permission.INTERNET: granted=true
+    User 0: ceDataInode=1 installed=true hidden=false
+      firstInstallTime=2026-03-29 09:00:00
+      runtime permissions:
+        android.permission.READ_SMS: granted=true, flags=[ USER_SET ]
+        android.permission.READ_CALL_LOG: granted=true, flags=[ USER_SET ]
+        android.permission.READ_CONTACTS: granted=true, flags=[ USER_SET ]
+  Package [com.demo.tienda.alternativa] (0000a01c):
+    appId=10129
+    codePath=/data/app/~~demo28/com.demo.tienda.alternativa-1
+    versionCode=38 minSdk=26 targetSdk=35
+    versionName=1.28.0
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    timeStamp=2026-10-31 07:00:00
+    lastUpdateTime=2026-11-12 07:00:00
+    installerPackageName=com.demo.market
+    install permissions:
+      android.permission.INTERNET: granted=true
+    User 0: ceDataInode=1 installed=true hidden=false
+      firstInstallTime=2026-10-31 07:00:00
+      runtime permissions:
+  Package [com.demo.juego.mod] (0000a01d):
+    appId=10130
+    codePath=/data/app/~~demo29/com.demo.juego.mod-1
+    versionCode=39 minSdk=26 targetSdk=35
+    versionName=1.29.0
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    timeStamp=2026-03-11 06:00:00
+    lastUpdateTime=2026-03-22 06:00:00
+    installerPackageName=com.demo.market
+    install permissions:
+      android.permission.INTERNET: granted=true
+    User 0: ceDataInode=1 installed=true hidden=false
+      firstInstallTime=2026-03-11 06:00:00
+      runtime permissions:
+        android.permission.ACCESS_FINE_LOCATION: granted=true, flags=[ USER_SET ]
+  Package [com.demo.descargas.apk] (0000a01e):
+    appId=10131
+    codePath=/data/app/~~demo30/com.demo.descargas.apk-1
+    versionCode=40 minSdk=26 targetSdk=35
+    versionName=1.30.0
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    timeStamp=2026-03-02 05:00:00
+    lastUpdateTime=2026-03-09 05:00:00
+    installerPackageName=com.google.android.packageinstaller
+    install permissions:
+      android.permission.INTERNET: granted=true
+    User 0: ceDataInode=1 installed=true hidden=false
+      firstInstallTime=2026-03-02 05:00:00
+      runtime permissions:
+        android.permission.READ_MEDIA_IMAGES: granted=true, flags=[ USER_SET ]
+  Package [com.demo.rastreador] (0000a01f):
+    appId=10132
+    codePath=/data/app/~~demo31/com.demo.rastreador-1
+    versionCode=41 minSdk=26 targetSdk=35
+    versionName=1.31.0
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    timeStamp=2026-02-21 04:00:00
+    lastUpdateTime=2026-03-10 04:00:00
+    installerPackageName=null
+    install permissions:
+      android.permission.INTERNET: granted=true
+      android.permission.BIND_ACCESSIBILITY_SERVICE: granted=true
+    User 0: ceDataInode=1 installed=true hidden=false
+      firstInstallTime=2026-02-21 04:00:00
+      runtime permissions:
+        android.permission.ACCESS_FINE_LOCATION: granted=true, flags=[ USER_SET ]
+        android.permission.ACCESS_BACKGROUND_LOCATION: granted=true, flags=[ USER_SET ]
+        android.permission.READ_SMS: granted=true, flags=[ USER_SET ]
+        android.permission.READ_CALL_LOG: granted=true, flags=[ USER_SET ]
+        android.permission.READ_CONTACTS: granted=true, flags=[ USER_SET ]
+        android.permission.RECORD_AUDIO: granted=true, flags=[ USER_SET ]
+  Package [com.demo.utilidad.oculta] (0000a020):
+    appId=10133
+    codePath=/data/app/~~demo32/com.demo.utilidad.oculta-1
+    versionCode=42 minSdk=26 targetSdk=35
+    versionName=1.32.0
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    timeStamp=2026-10-27 03:00:00
+    lastUpdateTime=2026-11-04 03:00:00
+    installerPackageName=null
+    install permissions:
+      android.permission.INTERNET: granted=true
+    User 0: ceDataInode=1 installed=true hidden=false
+      firstInstallTime=2026-10-27 03:00:00
+      runtime permissions:
+        android.permission.RECEIVE_SMS: granted=true, flags=[ USER_SET ]
+        android.permission.READ_CONTACTS: granted=true, flags=[ USER_SET ]
+  Package [com.demo.vpn.gratis] (0000a021):
+    appId=10134
+    codePath=/data/app/~~demo33/com.demo.vpn.gratis-1
+    versionCode=43 minSdk=26 targetSdk=35
+    versionName=1.33.0
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    timeStamp=2026-02-03 02:00:00
+    lastUpdateTime=2026-02-13 02:00:00
+    installerPackageName=com.google.android.packageinstaller
+    install permissions:
+      android.permission.INTERNET: granted=true
+    User 0: ceDataInode=1 installed=true hidden=false
+      firstInstallTime=2026-02-03 02:00:00
+      runtime permissions:
+  Package [com.demo.wallpaper] (0000a022):
+    appId=10135
+    codePath=/data/app/~~demo34/com.demo.wallpaper-1
+    versionCode=44 minSdk=26 targetSdk=35
+    versionName=1.34.0
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    timeStamp=2026-01-25 01:00:00
+    lastUpdateTime=2026-01-31 01:00:00
+    installerPackageName=com.android.vending
+    install permissions:
+      android.permission.INTERNET: granted=true
+    User 0: ceDataInode=1 installed=true hidden=false
+      firstInstallTime=2026-01-25 01:00:00
+      runtime permissions:
+  Package [com.demo.calculadora.pro] (0000a023):
+    appId=10136
+    codePath=/data/app/~~demo35/com.demo.calculadora.pro-1
+    versionCode=45 minSdk=26 targetSdk=35
+    versionName=1.35.0
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    timeStamp=2026-01-16 00:00:00
+    lastUpdateTime=2026-01-27 00:00:00
+    installerPackageName=com.android.vending
+    install permissions:
+      android.permission.INTERNET: granted=true
+    User 0: ceDataInode=1 installed=true hidden=false
+      firstInstallTime=2026-01-16 00:00:00
+      runtime permissions:
+  Package [com.demo.radio] (0000a024):
+    appId=10137
+    codePath=/data/app/~~demo36/com.demo.radio-1
+    versionCode=46 minSdk=26 targetSdk=35
+    versionName=1.36.0
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    timeStamp=2026-10-23 00:00:00
+    lastUpdateTime=2026-11-02 23:00:00
+    installerPackageName=com.android.vending
+    install permissions:
+      android.permission.INTERNET: granted=true
+    User 0: ceDataInode=1 installed=true hidden=false
+      firstInstallTime=2026-10-23 00:00:00
+      runtime permissions:
+        android.permission.RECORD_AUDIO: granted=true, flags=[ USER_SET ]
+  Package [com.demo.finanzas] (0000a025):
+    appId=10138
+    codePath=/data/app/~~demo37/com.demo.finanzas-1
+    versionCode=47 minSdk=26 targetSdk=35
+    versionName=1.37.0
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    timeStamp=2025-12-28 22:00:00
+    lastUpdateTime=2026-01-11 22:00:00
+    installerPackageName=com.android.vending
+    install permissions:
+      android.permission.INTERNET: granted=true
+    User 0: ceDataInode=1 installed=true hidden=false
+      firstInstallTime=2025-12-28 22:00:00
+      runtime permissions:
+        android.permission.CAMERA: granted=true, flags=[ USER_SET ]
+  Package [com.demo.salud] (0000a026):
+    appId=10139
+    codePath=/data/app/~~demo38/com.demo.salud-1
+    versionCode=48 minSdk=26 targetSdk=35
+    versionName=1.38.0
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    timeStamp=2025-12-19 21:00:00
+    lastUpdateTime=2026-01-08 21:00:00
+    installerPackageName=com.android.vending
+    install permissions:
+      android.permission.INTERNET: granted=true
+    User 0: ceDataInode=1 installed=true hidden=false
+      firstInstallTime=2025-12-19 21:00:00
+      runtime permissions:
+        android.permission.ACTIVITY_RECOGNITION: granted=true, flags=[ USER_SET ]
+        android.permission.BODY_SENSORS: granted=true, flags=[ USER_SET ]
+  Package [com.demo.chat.seguro] (0000a027):
+    appId=10140
+    codePath=/data/app/~~demo39/com.demo.chat.seguro-1
+    versionCode=49 minSdk=26 targetSdk=35
+    versionName=1.39.0
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    timeStamp=2025-12-10 20:00:00
+    lastUpdateTime=2025-12-24 20:00:00
+    installerPackageName=com.android.vending
+    install permissions:
+      android.permission.INTERNET: granted=true
+    User 0: ceDataInode=1 installed=true hidden=false
+      firstInstallTime=2025-12-10 20:00:00
+      runtime permissions:
+        android.permission.READ_CONTACTS: granted=true, flags=[ USER_SET ]
+        android.permission.CAMERA: granted=true, flags=[ USER_SET ]
+        android.permission.RECORD_AUDIO: granted=true, flags=[ USER_SET ]
+Hidden system packages:

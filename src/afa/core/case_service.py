@@ -20,6 +20,7 @@ import logging
 import re
 import shutil
 import sqlite3
+import threading
 import time
 from dataclasses import dataclass
 from datetime import date, datetime
@@ -83,6 +84,37 @@ class _HuellaOriginal:
     total_size: int
 
 
+# Varias sesiones del mismo caso (p. ej. la interfaz y una tarea en segundo plano)
+# comparten un único FileHandler para no duplicar líneas en el log del caso.
+_HANDLERS: dict[str, tuple[logging.FileHandler, int]] = {}
+_HANDLERS_LOCK = threading.Lock()
+
+
+def _adquirir_handler(logger: logging.Logger, ruta: Path) -> None:
+    with _HANDLERS_LOCK:
+        handler, usos = _HANDLERS.get(logger.name, (None, 0))
+        if handler is None:
+            handler = logging.FileHandler(ruta, encoding="utf-8")
+            formato = logging.Formatter("%(asctime)sZ %(levelname)s %(message)s")
+            formato.converter = time.gmtime
+            handler.setFormatter(formato)
+            logger.addHandler(handler)
+        _HANDLERS[logger.name] = (handler, usos + 1)
+
+
+def _liberar_handler(logger: logging.Logger) -> None:
+    with _HANDLERS_LOCK:
+        if logger.name not in _HANDLERS:
+            return
+        handler, usos = _HANDLERS[logger.name]
+        if usos <= 1:
+            logger.removeHandler(handler)
+            handler.close()
+            del _HANDLERS[logger.name]
+        else:
+            _HANDLERS[logger.name] = (handler, usos - 1)
+
+
 class CaseSession:
     """Caso abierto: conexión a su base de datos y registro de operaciones.
 
@@ -101,16 +133,12 @@ class CaseSession:
         self.log.setLevel(logging.INFO)
         # Los detalles del caso solo van a su log (no a la consola ni al log global).
         self.log.propagate = False
-        self._handler = logging.FileHandler(case_dir / "logs" / "afa.log", encoding="utf-8")
-        formato = logging.Formatter("%(asctime)sZ %(levelname)s %(message)s")
-        formato.converter = time.gmtime
-        self._handler.setFormatter(formato)
-        self.log.addHandler(self._handler)
+        self._log_name = self.log.name
+        _adquirir_handler(self.log, case_dir / "logs" / "afa.log")
 
     # -- ciclo de vida --------------------------------------------------------
     def close(self) -> None:
-        self.log.removeHandler(self._handler)
-        self._handler.close()
+        _liberar_handler(self.log)
         self._conn.close()
 
     def __enter__(self) -> Self:
@@ -504,7 +532,9 @@ class CaseService:
         )
         return sesion
 
-    def open_case(self, case_dir: Path, actor: str) -> CaseSession:
+    def open_case(self, case_dir: Path, actor: str, *, record_open: bool = True) -> CaseSession:
+        """Abre un caso. ``record_open=False`` lo usan las tareas en segundo plano de la
+        interfaz, que abren su propia conexión al caso ya abierto (y registrado)."""
         carpeta = case_dir.expanduser().resolve()
         conn = schema.connect(carpeta / DB_NAME)
         try:
@@ -512,8 +542,24 @@ class CaseService:
         except Exception:
             conn.close()
             raise
-        sesion.record(actor, CustodyAction.CASE_OPENED)
+        if record_open:
+            sesion.record(actor, CustodyAction.CASE_OPENED)
         return sesion
+
+    @staticmethod
+    def peek_case(case_dir: Path) -> Case:
+        """Lee los datos del caso en solo lectura, sin abrirlo ni registrar nada."""
+        ruta = (case_dir / DB_NAME).resolve()
+        if not ruta.is_file():
+            raise CaseError(f"No es una carpeta de caso: {case_dir}")
+        conn = sqlite3.connect(f"{ruta.as_uri()}?mode=ro", uri=True)
+        conn.row_factory = sqlite3.Row
+        try:
+            return CaseRepository(conn).get_single()
+        except sqlite3.DatabaseError as exc:
+            raise CaseError(f"Base de datos del caso ilegible: {exc}") from exc
+        finally:
+            conn.close()
 
     def list_cases(self) -> list[Path]:
         if not self.cases_root.is_dir():

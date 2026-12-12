@@ -1,0 +1,92 @@
+{
+  "getprop.txt": [
+    "getprop"
+  ],
+  "device_name.txt": [
+    "settings",
+    "get",
+    "global",
+    "device_name"
+  ],
+  "df_data.txt": [
+    "df",
+    "/data"
+  ],
+  "packages_all.txt": [
+    "pm",
+    "list",
+    "packages"
+  ],
+  "packages_third_party.txt": [
+    "pm",
+    "list",
+    "packages",
+    "-3"
+  ],
+  "packages_system.txt": [
+    "pm",
+    "list",
+    "packages",
+    "-s"
+  ],
+  "date.txt": [
+    "date",
+    "+%s"
+  ],
+  "packages_detail.txt": [
+    "pm",
+    "list",
+    "packages",
+    "-f",
+    "-i",
+    "-U",
+    "--show-versioncode"
+  ],
+  "dumpsys_package.txt": [
+    "dumpsys",
+    "package"
+  ],
+  "dumpsys_battery.txt": [
+    "dumpsys",
+    "battery"
+  ],
+  "uptime.txt": [
+    "uptime"
+  ],
+  "adb_enabled.txt": [
+    "settings",
+    "get",
+    "global",
+    "adb_enabled"
+  ],
+  "development_settings.txt": [
+    "settings",
+    "get",
+    "global",
+    "development_settings_enabled"
+  ],
+  "contacts.txt": [
+    "content",
+    "query",
+    "--uri",
+    "content://com.android.contacts/data/phones",
+    "--projection",
+    "_id:contact_id:raw_contact_id:display_name:data1:data2:data3"
+  ],
+  "sms.txt": [
+    "content",
+    "query",
+    "--uri",
+    "content://sms",
+    "--projection",
+    "_id:thread_id:address:date:date_sent:read:type:body"
+  ],
+  "call_log.txt": [
+    "content",
+    "query",
+    "--uri",
+    "content://call_log/calls",
+    "--projection",
+    "_id:number:date:duration:type:name"
+  ]
+}

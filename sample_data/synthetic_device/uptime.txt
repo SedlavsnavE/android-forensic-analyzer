@@ -1,0 +1,1 @@
+ 11:00:00 up 6 days,  4:12,  0 users,  load average: 0.80, 0.70, 0.60
