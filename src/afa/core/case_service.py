@@ -125,6 +125,11 @@ class CaseSession:
         self.close()
 
     # -- consultas ------------------------------------------------------------
+    @property
+    def db(self) -> sqlite3.Connection:
+        """Conexión a la base de datos del caso (para servicios del motor)."""
+        return self._conn
+
     def list_evidence(self) -> list[Evidence]:
         return self._evidence.list()
 

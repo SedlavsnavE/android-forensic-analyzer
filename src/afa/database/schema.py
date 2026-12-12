@@ -10,7 +10,7 @@ from pathlib import Path
 
 from afa.core.errors import DatabaseError
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 _DDL_V1 = """
 CREATE TABLE cases (
@@ -87,8 +87,50 @@ BEFORE UPDATE OF sha256, manifest_sha256, md5, sha1, stored_path ON evidence
 BEGIN SELECT RAISE(ABORT, 'el hash de una evidencia es inmutable'); END;
 """
 
-# Migraciones futuras: versión destino -> DDL que lleva desde la anterior.
-_MIGRATIONS: dict[int, str] = {1: _DDL_V1}
+# v2 (Fase 7): resultados de parseo con referencia a evidencia y archivo fuente.
+_DDL_V2 = """
+CREATE TABLE parse_runs (
+    run_id        INTEGER PRIMARY KEY,
+    evidence_id   TEXT NOT NULL REFERENCES evidence(evidence_id),
+    started_utc   TEXT NOT NULL,
+    finished_utc  TEXT NOT NULL,
+    actor         TEXT NOT NULL,
+    summary       TEXT NOT NULL
+);
+
+CREATE TABLE parsed_sources (
+    source_id      INTEGER PRIMARY KEY,
+    run_id         INTEGER NOT NULL REFERENCES parse_runs(run_id),
+    evidence_id    TEXT NOT NULL REFERENCES evidence(evidence_id),
+    path           TEXT NOT NULL,
+    sha256         TEXT NOT NULL,
+    size           INTEGER NOT NULL,
+    parser         TEXT NOT NULL,
+    parser_version TEXT NOT NULL,
+    format         TEXT NOT NULL,
+    records        INTEGER NOT NULL,
+    errors         TEXT NOT NULL,
+    warnings       TEXT NOT NULL
+);
+
+CREATE TABLE artifact_records (
+    record_id   INTEGER PRIMARY KEY,
+    run_id      INTEGER NOT NULL REFERENCES parse_runs(run_id),
+    evidence_id TEXT NOT NULL REFERENCES evidence(evidence_id),
+    source_id   INTEGER REFERENCES parsed_sources(source_id),
+    kind        TEXT NOT NULL,
+    certainty   TEXT NOT NULL,
+    ts_utc      TEXT,
+    lookup_key  TEXT,
+    data        TEXT NOT NULL
+);
+
+CREATE INDEX artifact_records_kind ON artifact_records(run_id, kind);
+CREATE INDEX artifact_records_key ON artifact_records(lookup_key);
+"""
+
+# Migraciones: versión destino -> DDL que lleva desde la anterior.
+_MIGRATIONS: dict[int, str] = {1: _DDL_V1, 2: _DDL_V2}
 
 
 def connect(db_path: Path, *, create: bool = False) -> sqlite3.Connection:

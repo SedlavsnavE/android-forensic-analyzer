@@ -186,6 +186,26 @@ def cmd_import(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_parse(args: argparse.Namespace) -> int:
+    from afa.core.parse_service import parse_evidence
+
+    with _sesion(args) as sesion:
+        ids = [args.evidence] if args.evidence else [e.evidence_id for e in sesion.list_evidence()]
+        salida: dict[str, Any] = {}
+        for evidence_id in ids:
+            res = parse_evidence(sesion, evidence_id, args.investigator)
+            salida[evidence_id] = {
+                "run_id": res.run_id,
+                "files_parsed": res.files_parsed,
+                "counts": res.counts,
+                "contact_numbers": res.contact_numbers,
+                "errors": res.errors,
+                "warnings": res.warnings,
+            }
+        _print(salida, args.json)
+    return 0
+
+
 def cmd_verify(args: argparse.Namespace) -> int:
     with _sesion(args) as sesion:
         reportes = sesion.verify_all_evidence(args.investigator)
@@ -243,6 +263,11 @@ def build_parser() -> argparse.ArgumentParser:
     imp.add_argument("path")
     caso(imp)
     imp.set_defaults(fn=cmd_import)
+
+    par = sub.add_parser("parse", help="Parsea las evidencias del caso (tras verificarlas)")
+    par.add_argument("--evidence", help="Solo esta evidencia")
+    caso(par)
+    par.set_defaults(fn=cmd_parse)
 
     ver = sub.add_parser("verify", help="Verifica evidencias y cadena de custodia")
     caso(ver)
