@@ -32,6 +32,11 @@ CONTENT_URIS = frozenset(
         "content://sms",
         "content://sms/inbox",
         "content://sms/sent",
+        "content://sms/draft",
+        "content://sms/outbox",
+        "content://mms",
+        "content://mms/inbox",
+        "content://mms/sent",
         "content://call_log/calls",
     }
 )

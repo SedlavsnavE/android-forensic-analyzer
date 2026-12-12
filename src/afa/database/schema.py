@@ -10,7 +10,7 @@ from pathlib import Path
 
 from afa.core.errors import DatabaseError
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 
 _DDL_V1 = """
 CREATE TABLE cases (
@@ -129,8 +129,48 @@ CREATE INDEX artifact_records_kind ON artifact_records(run_id, kind);
 CREATE INDEX artifact_records_key ON artifact_records(lookup_key);
 """
 
+# v3 (Fase 8): ejecuciones de análisis, hallazgos y línea temporal.
+_DDL_V3 = """
+CREATE TABLE analysis_runs (
+    analysis_id   INTEGER PRIMARY KEY,
+    started_utc   TEXT NOT NULL,
+    finished_utc  TEXT NOT NULL,
+    actor         TEXT NOT NULL,
+    parse_runs    TEXT NOT NULL,
+    config        TEXT NOT NULL,
+    statistics    TEXT NOT NULL,
+    summary       TEXT NOT NULL
+);
+
+CREATE TABLE findings (
+    analysis_id  INTEGER NOT NULL REFERENCES analysis_runs(analysis_id),
+    finding_id   TEXT NOT NULL,
+    rule_id      TEXT NOT NULL,
+    severity     TEXT NOT NULL CHECK (severity IN ('info', 'bajo', 'medio', 'alto')),
+    certainty    TEXT NOT NULL CHECK (certainty IN ('fact', 'inference', 'suspicion')),
+    title        TEXT NOT NULL,
+    subject      TEXT,
+    data         TEXT NOT NULL,
+    PRIMARY KEY (analysis_id, finding_id)
+);
+
+CREATE TABLE timeline_events (
+    event_id      INTEGER PRIMARY KEY,
+    analysis_id   INTEGER NOT NULL REFERENCES analysis_runs(analysis_id),
+    ts_utc        TEXT NOT NULL,
+    kind          TEXT NOT NULL,
+    certainty     TEXT NOT NULL,
+    evidence_id   TEXT,
+    data          TEXT NOT NULL
+);
+
+CREATE INDEX findings_rule ON findings(analysis_id, rule_id);
+CREATE INDEX timeline_ts ON timeline_events(analysis_id, ts_utc);
+CREATE INDEX timeline_kind ON timeline_events(analysis_id, kind);
+"""
+
 # Migraciones: versión destino -> DDL que lleva desde la anterior.
-_MIGRATIONS: dict[int, str] = {1: _DDL_V1, 2: _DDL_V2}
+_MIGRATIONS: dict[int, str] = {1: _DDL_V1, 2: _DDL_V2, 3: _DDL_V3}
 
 
 def connect(db_path: Path, *, create: bool = False) -> sqlite3.Connection:

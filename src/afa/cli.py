@@ -9,6 +9,8 @@ Ejemplos::
     afa-cli androidqf --case-dir <carpeta del caso> --investigator "Nombre" [--serial S]
     afa-cli import   <ruta> --case-dir <carpeta del caso> --investigator "Nombre"
     afa-cli verify   --case-dir <carpeta del caso> --investigator "Nombre"
+    afa-cli parse    --case-dir <carpeta del caso> --investigator "Nombre"
+    afa-cli analyze  <carpeta del caso> --investigator "Nombre" [--config umbrales.json]
 
 Por defecto la salida no muestra contenido de contactos, SMS ni llamadas: solo recuentos.
 """
@@ -206,6 +208,36 @@ def cmd_parse(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_analyze(args: argparse.Namespace) -> int:
+    from afa.analysis.config import AnalysisConfig
+    from afa.core.analysis_service import run_analysis
+
+    if args.case:
+        args.case_dir = args.case
+    if not args.case_dir:
+        raise AFAError("Indique la carpeta del caso")
+    cfg = AnalysisConfig.from_file(Path(args.config)) if args.config else AnalysisConfig()
+    with _sesion(args) as sesion:
+        res = run_analysis(sesion, args.investigator, cfg)
+        r = res.result
+        # Solo recuentos: ni números, ni nombres, ni contenido.
+        _print(
+            {
+                "analysis_id": res.analysis_id,
+                "findings": len(r.findings),
+                "by_severity": r.by_severity(),
+                "by_rule": r.by_rule(),
+                "timeline_events": len(r.timeline),
+                "totals": r.statistics.totals,
+                "crossref (inferencia)": r.statistics.crossref,
+                "timezone": r.statistics.timezone
+                + (" (supuesta)" if r.statistics.timezone_assumed else ""),
+            },
+            args.json,
+        )
+    return 0
+
+
 def cmd_verify(args: argparse.Namespace) -> int:
     with _sesion(args) as sesion:
         reportes = sesion.verify_all_evidence(args.investigator)
@@ -268,6 +300,12 @@ def build_parser() -> argparse.ArgumentParser:
     par.add_argument("--evidence", help="Solo esta evidencia")
     caso(par)
     par.set_defaults(fn=cmd_parse)
+
+    ana = sub.add_parser("analyze", help="Estadísticas, hallazgos y línea temporal")
+    ana.add_argument("case", nargs="?", help="Carpeta del caso (equivale a --case-dir)")
+    ana.add_argument("--config", help="JSON con umbrales (AnalysisConfig)")
+    caso(ana)
+    ana.set_defaults(fn=cmd_analyze)
 
     ver = sub.add_parser("verify", help="Verifica evidencias y cadena de custodia")
     caso(ver)
