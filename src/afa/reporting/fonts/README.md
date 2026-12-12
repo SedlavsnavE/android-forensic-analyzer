@@ -1,9 +1,10 @@
 # Fuentes del informe PDF
 
-AFA busca aquí `DejaVuSans.ttf`, `DejaVuSans-Bold.ttf` y, de forma opcional,
-`DejaVuSansMono.ttf` (para los hashes). Para incluirlas, copia esos archivos y su
-licencia (`LICENSE` de DejaVu Fonts) en esta carpeta. Se publican en
-<https://dejavu-fonts.github.io/>.
+Esta carpeta incluye **DejaVu Sans 2.37**: `DejaVuSans.ttf`, `DejaVuSans-Bold.ttf` y
+`DejaVuSansMono.ttf` (esta última para los hashes), con su licencia en `LICENSE-DejaVu.txt`.
+Proceden de la release oficial
+<https://github.com/dejavu-fonts/dejavu-fonts/releases/tag/version_2_37>, y sus SHA-256 están
+en `docs/herramientas_externas.md`.
 
 Orden de búsqueda: esta carpeta → DejaVu Sans instalada en el sistema (Linux:
 `/usr/share/fonts/truetype/dejavu`, `/usr/share/fonts/TTF`, …) → Bitstream Vera.

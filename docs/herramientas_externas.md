@@ -56,3 +56,26 @@ Google no publica checksum para el ZIP `latest` de Platform-Tools: se registra e
   hijo (no toca el `PATH` global). Al terminar cada ejecución AndroidQF detiene el servidor adb.
 - `hashes.csv` de AndroidQF guarda rutas absolutas; el hash de `command.log` se calcula antes de terminar
   de escribirlo y el de `hashes.csv` con el archivo vacío. AFA trata esas dos discrepancias como esperadas.
+
+## Fuente del informe PDF: DejaVu Sans (incluida en AFA)
+
+Descarga aprobada por el usuario el 2026-12-12. A diferencia de las herramientas anteriores,
+la fuente **sí se versiona** en `src/afa/reporting/fonts/` junto a su licencia, porque forma
+parte del paquete de AFA. La licencia de DejaVu (derivada de Bitstream Vera) permite
+redistribuirla.
+
+| Elemento | Valor |
+|---|---|
+| Versión | DejaVu Fonts 2.37 |
+| Origen | https://github.com/dejavu-fonts/dejavu-fonts/releases/download/version_2_37/dejavu-fonts-ttf-2.37.zip |
+| ZIP (5 522 795 bytes) | SHA-256 `7576310b219e04159d35ff61dd4a4ec4cdba4f35c00e002a136f00e96a908b0a` |
+| `DejaVuSans.ttf` (757 076 bytes) | `7da195a74c55bef988d0d48f9508bd5d849425c1770dba5d7bfc6ce9ed848954` |
+| `DejaVuSans-Bold.ttf` (705 684 bytes) | `e6476c1b80502924294eed40894c5b18e06c181444ca953e5334262df9c27724` |
+| `DejaVuSansMono.ttf` (340 712 bytes) | `b4a6c3e4faab8773f4ff761d56451646409f29abedd68f05d38c2df667d3c582` |
+| `LICENSE-DejaVu.txt` | `7a083b136e64d064794c3419751e5c7dd10d2f64c108fe5ba161eae5e5958a93` |
+
+Verificación:
+- `register_fonts()` devuelve «DejaVu Sans (incluida en AFA)».
+- `missing_glyphs("← ✓ € — Привет αβγ ñ")` devuelve un conjunto vacío.
+- Las pruebas `test_fuente_pdf_y_glifos_poco_comunes` y `test_pdf_avisa_de_glifos_que_faltan` se superan.
+- Se regeneraron el informe de ejemplo (`reports/ejemplo_sintetico/`) y el informe del caso real en su carpeta de casos. La integridad previa y la cadena de custodia dieron OK.
