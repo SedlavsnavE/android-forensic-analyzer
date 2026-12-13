@@ -15,7 +15,7 @@ Leyenda: ✅ superado · ⚠️ superado con observaciones · ⏳ pendiente (req
 | Tipos | `mypy src` | ✅ sin errores (75 módulos) |
 | Pruebas sin dispositivo | `pytest -m "not device" --cov=afa` | ✅ 231 superadas, 2 de dispositivo excluidas; cobertura 95 % |
 | Pruebas con teléfono | `pytest -m device` | ✅ 2 superadas (12/12/2026, teléfono de prueba autorizado; Android con depuración USB) |
-| Linux | `.github/workflows/ci.yml` (windows-latest + ubuntu-latest) y `afa.bundle` | ⏳ pendiente de ejecución en Linux |
+| Linux y Windows en CI | `.github/workflows/ci.yml` (windows-latest + ubuntu-latest) | ✅ en verde (13/12/2026). El primer run en Ubuntu detectó dos fallos propios de Linux, ya corregidos: borrar el contenido de carpetas selladas en 0o555 al trasladar un caso, y un archivo que `.gitignore` excluía por error (`androidqf_acquisition.py`). Queda pendiente probarlo en Arch/CachyOS. |
 
 ## 2. Flujo completo con la interfaz (caso nuevo)
 

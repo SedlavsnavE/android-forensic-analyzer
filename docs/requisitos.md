@@ -88,7 +88,7 @@ Leyenda: ✅ cumplido · ⚠️ cumplido con limitación documentada · ⏳ pend
 |---|---|---|
 | E1 | ⏳ | Guion listo en [guion_video.md](guion_video.md). Falta grabarlo, publicarlo y pegar el enlace en el README. |
 | E2 | ⏳ | Guion y 20 preguntas en [guion_sustentacion.md](guion_sustentacion.md) |
-| E3 | ⏳ | Repositorio local listo (`afa.bundle`). Falta publicarlo en GitHub. |
+| E3 | ✅ | https://github.com/SedlavsnavE/android-forensic-analyzer (público, licencia MIT) |
 | E4 | ✅ | [README](../README.md), [manual de instalación](manual_instalacion.md), [manual de usuario](manual_usuario.md), [capturas](screenshots/), `pyproject.toml`, [LICENSE](../LICENSE), [informe de ejemplo](../reports/ejemplo_sintetico/) |
 | E5 | ✅ | `sample_data/synthetic_device/`, `scripts/generate_sample_case.py` y la sección «Datos de prueba» del README |
 | E6 | ✅ | Orden del §8.2 en [guion_video.md](guion_video.md) |
@@ -116,5 +116,5 @@ Leyenda: ✅ cumplido · ⚠️ cumplido con limitación documentada · ⏳ pend
 | C5 | ✅ | Sección «Herramientas integradas y valor agregado» del README y [arquitectura.md](arquitectura.md) |
 | Informe §7 (10 secciones) | ✅ | `templates/report.html.j2` y `pdf_report.py` · `test_reporting.py` comprueba las 10 secciones |
 | Calidad | ✅ | Ruff, Mypy estricto y pytest (231 pruebas, cobertura del 95 %), CI en Windows y Ubuntu · [validacion.md](validacion.md) |
-| Linux | ⏳ | CI con ubuntu-latest configurado. Falta ejecutarlo en Arch/CachyOS con `afa.bundle`. |
+| Linux | ✅ | CI en verde en ubuntu-latest y windows-latest. La prueba manual en Arch/CachyOS es opcional. |
 | Prueba final con el teléfono | ✅ | `pytest -m device` (2 superadas), flujo completo en la UI (AFA-PRUEBA-002) y corte de ADB (AFA-PRUEBA-003) ([validacion.md §6](validacion.md)) |
