@@ -134,7 +134,7 @@ def test_detecta_archivo_borrado(sesion: CaseSession, archivo_sintetico: Path) -
         archivo_sintetico, label="a", evidence_type=EvidenceType.OTHER, actor=ACTOR
     )
     copia = sesion.evidence_root(ev) / "raw" / archivo_sintetico.name
-    make_writable(copia)
+    make_writable(copia.parent)  # en Linux borrar exige escritura en raw/
     copia.unlink()
     reporte = sesion.verify_evidence(ev.evidence_id, ACTOR)
     assert [f.status for f in reporte.files] == [VerificationStatus.MISSING]

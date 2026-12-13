@@ -109,7 +109,17 @@ def transfer_case(source: Path, dest_root: Path, actor: str) -> TransferResult:
 
 
 def _quitar_solo_lectura(funcion: Callable[..., object], ruta: str, _exc: BaseException) -> None:
-    Path(ruta).chmod(stat.S_IWRITE | stat.S_IREAD)
+    """Reintenta el borrado quitando el solo lectura del elemento y de su carpeta.
+
+    En Linux, borrar un archivo exige permiso de escritura en la carpeta que lo contiene
+    (``raw/`` se sella como 0o555); en Windows basta con quitar el atributo del archivo.
+    """
+    p = Path(ruta)
+    for item in (p.parent, p):
+        if item.exists() and not item.is_symlink():
+            item.chmod(
+                item.stat().st_mode | stat.S_IWUSR | stat.S_IRUSR | stat.S_IXUSR * item.is_dir()
+            )
     funcion(ruta)
 
 
@@ -119,4 +129,8 @@ def remove_source(result: TransferResult) -> None:
         raise CaseError("El traslado no está verificado: el origen no se borra")
     if tree_digest(tree_hashes(result.source)) != result.tree_sha256:
         raise CaseError("El origen cambió después de copiarlo: no se borra")
+    # Las carpetas selladas (0o555 en Linux) se abren antes para poder borrar su contenido.
+    for carpeta in [result.source, *(d for d in result.source.rglob("*") if d.is_dir())]:
+        if not carpeta.is_symlink():
+            carpeta.chmod(carpeta.stat().st_mode | stat.S_IWUSR)
     shutil.rmtree(result.source, onexc=_quitar_solo_lectura)

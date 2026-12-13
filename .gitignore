@@ -37,8 +37,8 @@ reports/*
 tools_external/
 src/afa/tools/bin/
 platform-tools/
-androidqf*
-!src/afa/tools/androidqf*.py
+# Binarios de AndroidQF sueltos en la raíz (el código de AFA llamado androidqf* sí se versiona)
+/androidqf*
 ALEAPP/
 key.txt
 
