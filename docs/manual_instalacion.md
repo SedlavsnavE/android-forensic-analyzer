@@ -24,7 +24,7 @@ Sans del PDF ya viene en el paquete.
 1. Instalar Python 3.12 desde python.org y marcar **«Add python.exe to PATH»** y el lanzador `py`.
 2. Clonar el repositorio y crear el entorno:
    ```powershell
-   git clone <url-del-repositorio> AFA
+   git clone https://github.com/SedlavsnavE/android-forensic-analyzer.git AFA
    cd AFA
    .\scripts\setup_env_windows.ps1
    .\.venv-win\Scripts\Activate.ps1
@@ -64,7 +64,7 @@ En Ubuntu, si `adb devices` muestra `no permissions`, instalar las reglas udev
 
 ### Entorno de AFA
 ```bash
-git clone <url-del-repositorio> AFA && cd AFA
+git clone https://github.com/SedlavsnavE/android-forensic-analyzer.git AFA && cd AFA
 ./scripts/setup_env_linux.sh          # usa python3.12; otro intérprete: PYTHON=/ruta/python ./scripts/...
 source .venv-linux/bin/activate
 python scripts/check_tools.py

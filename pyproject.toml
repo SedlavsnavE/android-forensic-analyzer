@@ -29,11 +29,11 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/<usuario>/android-forensic-analyzer"
-Repository = "https://github.com/<usuario>/android-forensic-analyzer"
-Documentation = "https://github.com/<usuario>/android-forensic-analyzer/tree/main/docs"
-Issues = "https://github.com/<usuario>/android-forensic-analyzer/issues"
-Changelog = "https://github.com/<usuario>/android-forensic-analyzer/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/SedlavsnavE/android-forensic-analyzer"
+Repository = "https://github.com/SedlavsnavE/android-forensic-analyzer"
+Documentation = "https://github.com/SedlavsnavE/android-forensic-analyzer/tree/main/docs"
+Issues = "https://github.com/SedlavsnavE/android-forensic-analyzer/issues"
+Changelog = "https://github.com/SedlavsnavE/android-forensic-analyzer/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 dev = [

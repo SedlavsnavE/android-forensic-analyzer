@@ -1,5 +1,9 @@
 # Android Forensic Analyzer (AFA)
 
+[![CI](https://github.com/SedlavsnavE/android-forensic-analyzer/actions/workflows/ci.yml/badge.svg)](https://github.com/SedlavsnavE/android-forensic-analyzer/actions/workflows/ci.yml)
+![Python 3.12](https://img.shields.io/badge/python-3.12-blue)
+![Licencia MIT](https://img.shields.io/badge/licencia-MIT-green)
+
 Herramienta de escritorio de código abierto, para Windows 11 y Linux, que realiza la
 **adquisición lógica, el análisis y el informe forense de dispositivos Android**.
 Proyecto semestral de Ciberinformática, Tema 5: *Análisis Forense de Dispositivos Android*.
