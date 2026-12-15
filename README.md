@@ -10,7 +10,7 @@ Proyecto semestral de Ciberinformática, Tema 5: *Análisis Forense de Dispositi
 
 ![Dashboard de AFA con el caso sintético](docs/screenshots/01_dashboard.png)
 
-> **Video demostrativo:** (enlace pendiente)
+> **Video demostrativo:** [youtu.be/7Z4_JnmqQy8](https://youtu.be/7Z4_JnmqQy8)
 
 ## El problema forense
 
